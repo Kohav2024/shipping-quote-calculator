@@ -117,7 +117,87 @@
     }
     .source-chip[aria-pressed="true"] .chip-meta { color: rgba(255,255,255,0.82); }
     .source-picker { min-width: 0; }
-    .search-card .origin-combo { margin-top: 8px; }
+    .source-hint-compact { margin: 6px 2px 0; font-size: 0.82rem; }
+    .source-filter { margin-top: 6px; }
+    .source-filter .fld { margin-bottom: 4px; }
+    .source-filter-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      font: inherit;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: start;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .source-filter-chevron {
+      width: 8px;
+      height: 8px;
+      border-inline-end: 2px solid var(--muted);
+      border-bottom: 2px solid var(--muted);
+      transform: rotate(45deg);
+      margin-top: -4px;
+      flex-shrink: 0;
+    }
+    .source-filter-btn[aria-expanded="true"] .source-filter-chevron {
+      margin-top: 2px;
+      transform: rotate(225deg);
+    }
+    .source-filter-list {
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 4px;
+      max-height: min(240px, 40vh);
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .source-filter-opt {
+      display: block;
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      font: inherit;
+      font-weight: 650;
+      color: var(--navy);
+      text-align: start;
+      cursor: pointer;
+    }
+    .source-filter-opt[aria-selected="true"] {
+      background: var(--navy);
+      color: #fff;
+    }
+    .compare-row-kind {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #e8eef4;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+    .compare-row-kind.is-agent {
+      background: #f3efe4;
+    }
+    .compare-row-kind.is-spot {
+      background: #e4f3ec;
+      color: #0d5c3d;
+    }
+    .search-card .origin-combo { margin-top: 0; }
     @media (min-width: 721px) {
       .search-top { grid-template-columns: 1fr !important; }
     }
@@ -1134,10 +1214,10 @@
     <footer class="note">כלי פנימי להצעת מחיר ממחירון. התעריפים כפופים לתוקף, למקום פנוי ולתנאי החברה.</footer>
   </div>
   <noscript><p class="wrap">יש להפעיל JavaScript כדי להשתמש במחשבון.</p></noscript>
-  <script src="data/index.js?v=one-rf-20261126"></script>
-  <script src="data/notices.js?v=one-rf-20261126"></script>
-  <script src="data/spots.js?v=one-rf-20261126"></script>
-  <script src="data/schedules.js?v=one-rf-20261126"></script>
+  <script src="data/index.js?v=search-first-20261130"></script>
+  <script src="data/notices.js?v=search-first-20261130"></script>
+  <script src="data/spots.js?v=search-first-20261130"></script>
+  <script src="data/schedules.js?v=search-first-20261130"></script>
   <script>
 (function () {
   const DATA = window.QUOTE_INDEX;
@@ -2236,7 +2316,7 @@
     }
     return new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=one-rf-20261126";
+      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=search-first-20261130";
       s.async = true;
       s.onload = function () {
         const pack = window.QUOTE_PACK && window.QUOTE_PACK[meta.id];
@@ -3289,7 +3369,7 @@
   const DEST_HE = { ASHDOD: "אשדוד", HAIFA: "חיפה" };
   function spotAgentLabel(offer) {
     const name = offer && String(offer.agentName || "").trim();
-    return name || (offer && offer.source) || "מסוכן";
+    return name || "לא צוין";
   }
   function typLabel(typ) {
     const map = { "20GP": "20'GP", "40HQ": "40'HQ", "20DV": "20'DV", "40GP": "40'GP" };
@@ -3347,6 +3427,175 @@
     if (!key) return true;
     return spotOriginKeys(offer).indexOf(key) >= 0;
   }
+  function destKeyOf(dest) {
+    return portBare(dest || "").toUpperCase();
+  }
+  function quoteTypsForSpotTyp(spotTyp) {
+    const t = String(spotTyp || "").toUpperCase();
+    if (t === "40HQ" || t === "40HC" || t === "HC40") return ["HC40"];
+    if (t === "20GP" || t === "20DV" || t === "20DC" || t === "20STD" || t === "DV20") return ["DV20"];
+    if (t === "40GP" || t === "40DC" || t === "40STD" || t === "DV40") return ["DV40"];
+    if (t === "20RF" || t === "RF20" || t === "R2") return ["RF20"];
+    if (t === "40RH" || t === "RH40" || t === "R5") return ["RH40"];
+    return [];
+  }
+  function spotTypMatchesQuote(spotTyp, quoteTyp) {
+    return !!quoteTyp && quoteTypsForSpotTyp(spotTyp).indexOf(quoteTyp) >= 0;
+  }
+  function spotMatchesSelectedOrigin(offer, origin) {
+    if (!offer || !origin) return false;
+    const oset = originKeySet(origin.name);
+    (origin.aliases || []).forEach(function (al) { Object.assign(oset, originKeySet(al)); });
+    if (origin.originEn) Object.assign(oset, originKeySet(origin.originEn));
+    const sset = {};
+    spotOriginKeys(offer).forEach(function (k) { Object.assign(sset, originKeySet(k)); });
+    if (offer.originEn) Object.assign(sset, originKeySet(offer.originEn));
+    return keysIntersect(oset, sset);
+  }
+  function spotDestMatches(offer, dest) {
+    const key = destKeyOf(dest);
+    if (!key) return false;
+    return (offer.dests || []).some(function (d) { return String(d).toUpperCase() === key; });
+  }
+  function spotSailingCurrent(offer, sailing, shipIso) {
+    if (!shipIso) return false;
+    if (offer.cutoff && shipIso > offer.cutoff) return false;
+    return !sailingExpired(sailing, shipIso);
+  }
+  function availPlain(items) {
+    if (!items || !items.length) return "לא צוין";
+    return items.map(function (a) {
+      let t = a.qty + "×" + typLabel(a.typ) + " " + (DEST_HE[a.dest] || a.dest);
+      if (a.inHand) t += " (ביד)";
+      return t;
+    }).join(" · ");
+  }
+  function spotValidityNote(offer) {
+    const notes = offer.notesHe || [];
+    for (let i = 0; i < notes.length; i++) {
+      if (String(notes[i]).indexOf("תוקף") >= 0) return notes[i];
+    }
+    return "";
+  }
+  function originsFromSpots() {
+    const map = {};
+    (SPOTS || []).forEach(function (offer) {
+      const key = offer.originKey;
+      if (!key || map[key]) return;
+      const name = offer.originEn || key;
+      map[key] = {
+        id: "spot-origin::" + key,
+        name: name,
+        pol: name,
+        countryHe: "",
+        countryEn: "",
+        iso: "",
+        unlocode: "",
+        kind: "port",
+        mode: null,
+        mot: null,
+        routing: null,
+        originHe: offer.originHe || "",
+        originEn: offer.originEn || "",
+        aliases: offer.originAliases || []
+      };
+    });
+    return Object.keys(map).map(function (k) { return map[k]; });
+  }
+  function spotTypesInLane(origin, dest) {
+    const types = {};
+    (SPOTS || []).forEach(function (offer) {
+      if (!spotMatchesSelectedOrigin(offer, origin)) return;
+      if (!spotDestMatches(offer, dest)) return;
+      (offer.sailings || []).forEach(function (s) {
+        quoteTypsForSpotTyp(s.typ).forEach(function (qt) { types[qt] = true; });
+      });
+    });
+    return types;
+  }
+  function compareSpotCardHtml(offer, sailing, shipIso, agentShown) {
+    const expired = sailingExpired(sailing, shipIso);
+    let html = '<article class="spot-card' + (expired ? " is-expired" : "") + '">';
+    html += '<div class="spot-card-head"><span class="spot-source">מסוכן: ' + esc(agentShown) + "</span>";
+    if (offer.received) html += '<span class="spot-received">התקבל ' + esc(fmtDate(offer.received)) + (offer.issuedApprox ? " (בקירוב)" : "") + "</span>";
+    if (expired) html += '<span class="spot-expired-tag">פג תוקף</span>';
+    html += "</div>";
+    html += "<h2>" + esc(offer.carrierName) + "</h2>";
+    html += '<p class="spot-lane">' + esc(offer.originHe) + " (" + esc(offer.originEn) + ") ← " + esc(destsHe(offer)) + "</p>";
+    html += sailingHtml(sailing, shipIso, offer);
+    html += '<dl class="spot-facts">';
+    html += "<div><dt>ימים חופשיים (FT)</dt><dd>" + (offer.ft != null ? offer.ft : "לא צוין") + "</dd></div>";
+    html += "<div><dt>טרנזיט (TT)</dt><dd>" + (offer.tt != null ? (offer.tt + " ימים") : "לא צוין") + "</dd></div>";
+    html += '<div><dt>חתך (Cut-off)</dt><dd>' + (offer.cutoff ? esc(fmtDate(offer.cutoff)) : "לא צוין") + "</dd></div>";
+    html += '<div class="full"><dt>הגבלות</dt><dd>' + restrictHtml(offer) + "</dd></div>";
+    html += '<div class="full"><dt>תוספת OWS</dt><dd>' + owsHtml(offer) + "</dd></div>";
+    html += '<div class="full"><dt>דמי ביטול</dt><dd>' + cancelHtml(offer) + "</dd></div>";
+    html += "</dl>";
+    const notes = offer.notesHe || [];
+    if (notes.length) {
+      html += '<div class="spot-notes">';
+      notes.forEach(function (n) { html += "<p>" + esc(n) + "</p>"; });
+      html += "</div>";
+    }
+    if (offer.original) {
+      html += '<details class="notice-original"><summary>נוסח מקורי</summary>';
+      html += '<div class="notice-original-text" dir="ltr">' + esc(offer.original) + "</div></details>";
+    }
+    html += "</article>";
+    return html;
+  }
+  function spotQuoteText(offer, sailing, origin, dest) {
+    const lines = [];
+    lines.push("ספוט · " + offer.carrierName);
+    lines.push("מסוכן: " + (String(offer.agentName || "").trim() || "לא צוין"));
+    const originLab = (origin && (origin.originHe || origin.name)) || offer.originHe;
+    const destLab = DEST_HE[destKeyOf(dest)] || dest;
+    lines.push("מסלול: " + originLab + " → " + destLab + " · " + typLabel(sailing.typ));
+    lines.push("OF: " + money(sailing.of, sailing.ccy || "USD") + " / " + typLabel(sailing.typ) + " — הובלה ימית בלבד (לא All-in)");
+    if (sailing.etd) lines.push("ETD: " + fmtDate(sailing.etd));
+    if (sailing.etdDelayed) lines.push("הפלגה בדחייה: " + fmtDate(sailing.etdDelayed));
+    lines.push("יחידות: " + availPlain(sailing.availability));
+    const validity = spotValidityNote(offer);
+    if (validity) lines.push(validity);
+    if (offer.cutoff) lines.push("חתך: " + fmtDate(offer.cutoff));
+    if (offer.ft != null) lines.push("ימים חופשיים (FT): " + offer.ft);
+    if (offer.tt != null) lines.push("טרנזיט (TT): " + offer.tt + " ימים");
+    (offer.notesHe || []).forEach(function (n) { lines.push(n); });
+    return lines.join("\n");
+  }
+  function laneSpotEntries(origin, dest, typ, shipIso) {
+    const out = [];
+    if (!origin || !dest || !typ || !shipIso) return out;
+    (SPOTS || []).forEach(function (offer) {
+      if (!spotMatchesSelectedOrigin(offer, origin)) return;
+      if (!spotDestMatches(offer, dest)) return;
+      (offer.sailings || []).forEach(function (s, si) {
+        if (!spotTypMatchesQuote(s.typ, typ)) return;
+        if (!spotSailingCurrent(offer, s, shipIso)) return;
+        const ccy = s.ccy || "USD";
+        const of = s.of;
+        const rowId = "spot::" + offer.id + "::" + si;
+        const agentShown = String(offer.agentName || "").trim() || "לא צוין";
+        out.push({
+          kind: "spot",
+          offer: offer,
+          sailing: s,
+          sortUsd: (ccy === "USD" && of != null) ? of : Infinity,
+          c: { id: rowId, name: offer.carrierName, nameHe: offer.carrierName },
+          ctx: {
+            pricedQuote: { frt: of, frtCur: ccy, sc: [], typ: typ },
+            quoteRate: { typ: typ },
+            validRate: true,
+            fallbackNote: "",
+            isNotYetValid: false
+          },
+          card: compareSpotCardHtml(offer, s, shipIso, agentShown),
+          agentNameShown: agentShown
+        });
+      });
+    });
+    return out;
+  }
   function filteredSpots(today) {
     return SPOTS.filter(function (o) {
       if (state.spotOrigin && !spotMatchesOrigin(o, state.spotOrigin)) return false;
@@ -3373,13 +3622,7 @@
     return "";
   }
   function spotBannerHtml() {
-    const today = todayIso();
-    const key = currentSpotOriginKey();
-    const list = activeSpotsForOrigin(key, today);
-    if (!list.length) return "";
-    const n = list.length;
-    const offerWord = n === 1 ? "מבצע ספוט מסוכן" : "מבצעי ספוט מסוכנים";
-    return '<button type="button" class="spot-banner" id="spot-banner" data-spot-origin="' + esc(key) + '">יש ' + offerWord + " לנמל זה (" + n + ")</button>";
+    return "";
   }
   function openSpotTab(originKey) {
     state.view = "spots";
@@ -3803,7 +4046,7 @@
     }
     return "אותו מסלול, סוג מכולה ותאריך. הסכום בכל שורת סוכן הוא לפי הבסיס שצוין באותה שורה (לא בהכרח All-in, ולא בהכרח כולל עמלת סוכן).";
   }
-  const COMPARE_MIXED_HINT = "מהזול ליקר, לפי הסכום המוצג למכולה. שורות סוכן: לפי הבסיס שצוין בכל שורה (הובלה בלבד, או הובלה + רכיבים שצוינו — לא בהכרח All-in, ולא בהכרח כולל עמלת סוכן). שורות ישירות: סה״כ All-in מהמחירון. הבסיסים שונים — אין להשוות אחד-לאחד בלי לבדוק את הרכיבים. לחצו על שורה לפירוט.";
+  const COMPARE_MIXED_HINT = "מהזול ליקר, לפי הסכום המוצג למכולה. שורות סוכן: לפי הבסיס שצוין בכל שורה (הובלה בלבד, או הובלה + רכיבים שצוינו — לא בהכרח All-in, ולא בהכרח כולל עמלת סוכן). שורות ישירות: סה״כ All-in מהמחירון. שורות ספוט: הובלה ימית (OF) בלבד, לא All-in. הבסיסים שונים — אין להשוות אחד-לאחד בלי לבדוק את הרכיבים. לחצו על שורה לפירוט.";
   const agentPackCache = {};
 
   function agentById(id) {
@@ -3822,7 +4065,7 @@
     }
     return new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=one-rf-20261126";
+      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=search-first-20261130";
       s.async = true;
       s.onload = function () {
         const pack = window.AGENT_PACK && window.AGENT_PACK[meta.id];
@@ -4189,7 +4432,7 @@
       bindSpotView();
       return;
     }
-    const isCompare = !!state.compare;
+    const isCompare = true; // mixed cheapest-first list is the default view
     const carrier = carriers.find((c) => c.id === state.carrierId) || null;
     const selectedAgent = state.agentId ? agentById(state.agentId) : null;
     const hasSource = !!(carrier || isCompare || selectedAgent);
@@ -4199,7 +4442,7 @@
     const neededAgents = neededAgentVersions(isCompare, carrier, state.agentId);
     const missingAgents = neededAgents.filter((v) => !agentPackCache[v.id]);
     if (missing.length || missingAgents.length) {
-      if (!document.getElementById("source-toggle")) {
+      if (!document.getElementById("search-card") && !document.getElementById("origin-combo")) {
         document.getElementById("app").innerHTML = '<p class="hint">טוען את המחירון…</p>';
       }
       Promise.all(missing.map(loadVersion).concat(missingAgents.map(loadAgentVersion))).then(function () { render(); }).catch(function (err) {
@@ -4229,6 +4472,7 @@
     const agentOriginAgentId = (!isCompare && selectedAgent) ? selectedAgent.id : null;
     const agentOriginCarrierId = (!isCompare && carrier && !selectedAgent) ? carrier.id : null;
     origins = mergeOriginsWithAgents(origins, agentOriginList(agentOriginAgentId, agentOriginCarrierId));
+    origins = mergeOriginsWithAgents(origins, originsFromSpots());
     comboOrigins = origins;
     if (state.originId && !origins.some((o) => o.id === state.originId)) {
       let key = state.originKey || "";
@@ -4262,7 +4506,10 @@
     const agentTypes = (selectedOrigin && state.dest)
       ? agentTypesInLane(selectedOrigin, state.dest, agentTypeAgentId, agentTypeCarrierId)
       : {};
-    const typesInLane = PACKED.types.filter((t) => laneRates.some((r) => r.typ === t) || agentTypes[t]);
+    const spotTypes = (selectedOrigin && state.dest)
+      ? spotTypesInLane(selectedOrigin, state.dest)
+      : {};
+    const typesInLane = PACKED.types.filter((t) => laneRates.some((r) => r.typ === t) || agentTypes[t] || spotTypes[t]);
     const effectiveTyp = state.typ && typesInLane.includes(state.typ) ? state.typ : "";
     const typedRates = laneRates.filter((r) => r.typ === effectiveTyp);
     const hasHaz = typedRates.some((r) => r.haz);
@@ -4392,7 +4639,7 @@
 
     let carrierMeta = "";
     if (isCompare) {
-      carrierMeta = "מוצגות כל חברות הספנות שיש להן תעריף לאותה בקשה — אותו מוצא, יעד, סוג מכולה, תאריך BL, משקל ו־HAZ. לכל חברה התנאים, ההודעות וההפלגות שלה.";
+      carrierMeta = "מוצגות כל חברות הספנות, הסוכנים ומחירי הספוט שיש להם הצעה לאותה בקשה — אותו מוצא, יעד, סוג מכולה ותאריך BL. כל שורה מסומנת בסוג (חברת ספנות / סוכן / ספוט), והבסיס נשאר כפי שצוין במקור. שורות ספוט הן הובלה ימית (OF) בלבד, לא All-in.";
     }
 
     const typOpts = '<option value="">' + (state.originId ? (state.dest ? "בחרו סוג מכולה" : "בחרו קודם נמל יעד") : "בחרו קודם נמל מוצא") + "</option>" +
@@ -4524,6 +4771,9 @@
           sortUsd: priced.perCtr
         });
       });
+      laneSpotEntries(selectedOrigin, state.dest, effectiveTyp, shipIso).forEach(function (row) {
+        compareEntries.push(row);
+      });
       const agentCarrierIds = {};
       agentLaneRows.forEach(function (r) { agentCarrierIds[r.offer.carrierId] = true; });
       for (let i = compareMissing.length - 1; i >= 0; i--) {
@@ -4531,7 +4781,7 @@
       }
       compareEntries.sort(function (a, b) {
         function usdOf(entry) {
-          if (entry.kind === "agent" && entry.sortUsd != null) return entry.sortUsd;
+          if ((entry.kind === "agent" || entry.kind === "spot") && entry.sortUsd != null) return entry.sortUsd;
           const tot = entry.ctx && entry.ctx.pricedQuote ? totalsOf(entry.ctx.pricedQuote, 1) : null;
           return tot && tot.perCtr && tot.perCtr.USD != null ? tot.perCtr.USD : Infinity;
         }
@@ -4542,7 +4792,40 @@
       });
     }
 
+    function compareSpotRowHtml(entry) {
+      const offer = entry.offer;
+      const sailing = entry.sailing;
+      const c = entry.c;
+      const open = state.compareOpenId === c.id;
+      const usd = entry.sortUsd;
+      const agentShown = entry.agentNameShown || "לא צוין";
+      const meta = [];
+      if (sailing.etd) meta.push("ETD " + fmtDate(sailing.etd));
+      if (sailing.etdDelayed) meta.push("הפלגה בדחייה " + fmtDate(sailing.etdDelayed));
+      const units = availPlain(sailing.availability);
+      if (units) meta.push("יחידות: " + units);
+      const validity = spotValidityNote(offer);
+      if (validity) meta.push(validity);
+      if (offer.cutoff) meta.push("חתך " + fmtDate(offer.cutoff));
+      meta.push("מסוכן: " + agentShown);
+      const usdHtml = (usd != null && isFinite(usd)) ? moneyHtml(usd, sailing.ccy || "USD") : "—";
+      return '<div class="compare-item' + (open ? " is-open" : "") + '" id="compare-item-' + esc(c.id) + '">' +
+        '<button type="button" class="compare-row" data-compare-open="' + esc(c.id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="compare-detail-' + esc(c.id) + '">' +
+          '<span class="compare-row-main">' +
+            '<span class="compare-row-name">' +
+              '<span class="compare-row-kind is-spot">ספוט</span> ' +
+              esc(c.nameHe) +
+            "</span>" +
+            (meta.length ? '<span class="compare-row-meta">' + esc(meta.join(" · ")) + "</span>" : "") +
+          "</span>" +
+          '<span class="compare-row-price"><span class="compare-row-usd">' + usdHtml + '</span><span class="compare-row-basis">ספוט · הובלה ימית (OF) בלבד</span></span>' +
+          '<span class="compare-row-chevron" aria-hidden="true"></span>' +
+        "</button>" +
+        (open ? '<div class="compare-detail" id="compare-detail-' + esc(c.id) + '">' + entry.card + "</div>" : "") +
+      "</div>";
+    }
     function compareRowHtml(entry) {
+      if (entry.kind === "spot") return compareSpotRowHtml(entry);
       const c = entry.c;
       const ctx = entry.ctx;
       const isAgent = entry.kind === "agent";
@@ -4586,7 +4869,9 @@
       return '<div class="compare-item' + (open ? " is-open" : "") + '" id="compare-item-' + esc(c.id) + '">' +
         '<button type="button" class="compare-row" data-compare-open="' + esc(c.id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="compare-detail-' + esc(c.id) + '">' +
           '<span class="compare-row-main">' +
-            '<span class="compare-row-name">' + esc(c.nameHe) +
+            '<span class="compare-row-name">' +
+              '<span class="compare-row-kind' + (isAgent ? " is-agent" : "") + '">' + (isAgent ? "סוכן" : "חברת ספנות") + "</span> " +
+              esc(c.nameHe) +
               (tag ? ' <span class="' + tagClass + '">' + esc(tag) + "</span>" : "") +
               warn +
             "</span>" +
@@ -4602,13 +4887,12 @@
     const copyFallbackHtml = state.copyFallback
       ? '<div class="copy-fallback"><label class="fld">סיכום להעתקה ידנית</label><textarea id="copy-text" readonly>' + esc(state.copyFallback) + "</textarea></div>"
       : "";
-    const compareBtn = '<button type="button" class="btn ' + (isCompare ? "" : "btn-secondary ") + 'btn-compare" id="compare-btn" aria-pressed="' + (isCompare ? "true" : "false") + '">' +
-      (isCompare ? "סגור השוואה" : "השוואה בין חברות הספנות") + "</button>";
+    const compareBtn = "";
 
     let resultsHtml = "";
     if (isCompare) {
       if (!(state.originId && state.dest && effectiveTyp && shipIso)) {
-        resultsHtml = '<section class="card" id="compare-panel"><h2>השוואה בין חברות הספנות</h2><div class="callout info"><strong>מוכנים להשוות</strong>בחרו נמל מוצא, יעד, סוג מכולה ותאריך BL. תופיע רשימה פשוטה של כל החברות שיש להן תעריף, מהזול ליקר. לחצו על שורה לפירוט.</div></section>';
+        resultsHtml = '<section class="card" id="compare-panel"><h2>תוצאות חיפוש</h2><div class="callout info"><strong>מוכנים לחפש</strong>בחרו נמל מוצא, יעד, סוג מכולה ותאריך BL. תופיע רשימה אחת של חברות ספנות, סוכנים ומחירי ספוט, מהזול ליקר. לחצו על שורה לפירוט המלא.</div></section>';
       } else {
         const routeLine = '<p class="meta-line"><span>מסלול</span> ' + routeHtml(selectedOrigin, state.dest) +
           " · " + esc(TYPE_HE[effectiveTyp] || effectiveTyp) +
@@ -4616,12 +4900,12 @@
           " · BL " + esc(fmtDate(shipIso)) + "</p>";
         const copiedAll = state.copied && state.copiedId === "all";
         resultsHtml = '<section id="compare-panel">' +
-          '<div class="card" id="compare-head"><div class="card-head"><h2>השוואה בין חברות הספנות</h2>' +
-          (compareEntries.length ? '<button type="button" class="btn' + (copiedAll ? " ok" : "") + '" id="copy-compare-btn">' + (copiedAll ? "ההשוואה הועתקה" : "העתק השוואה") + "</button>" : "") +
+          '<div class="card" id="compare-head"><div class="card-head"><h2>תוצאות · מהזול ליקר</h2>' +
+          (compareEntries.length ? '<button type="button" class="btn' + (copiedAll ? " ok" : "") + '" id="copy-compare-btn">' + (copiedAll ? "התוצאות הועתקו" : "העתק תוצאות") + "</button>" : "") +
           "</div>" + (carrierMeta ? '<p class="meta-line">' + carrierMeta + "</p>" : "") + routeLine + "</div>" +
-          (compareEntries.length ? '<p class="compare-hint">' + esc(compareEntries.some(function (e) { return e.kind === "agent"; })
+          (compareEntries.length ? '<p class="compare-hint">' + esc(compareEntries.some(function (e) { return e.kind === "agent" || e.kind === "spot"; })
             ? COMPARE_MIXED_HINT
-            : "מהזול ליקר, לפי סה״כ למכולה. לחצו על שורה לפירוט.") + '</p><div class="compare-list" id="compare-list">' + compareEntries.map(compareRowHtml).join("") + "</div>" : '<div class="card"><div class="callout warn"><strong>אין תעריף לאף חברה</strong>למסלול, סוג המכולה והתאריך שנבחרו אין שורה במחירונים שנטענו.</div></div>') +
+            : "מהזול ליקר, לפי סה״כ למכולה. לחצו על שורה לפירוט.") + '</p><div class="compare-list" id="compare-list">' + compareEntries.map(compareRowHtml).join("") + "</div>" : '<div class="card"><div class="callout warn"><strong>אין הצעה למסלול זה</strong>למסלול, סוג המכולה והתאריך שנבחרו אין שורה במחירונים, אצל הסוכנים או במחירי הספוט שנטענו.</div></div>') +
           (compareMissing.length ? '<p class="compare-missing">אין תעריף אצל: ' + esc(compareMissing.map(function (c) { return c.nameHe; }).join(" · ")) + ".</p>" : "") +
           copyFallbackHtml +
           "</section>";
@@ -4693,40 +4977,13 @@
       ? (carrierMeta ? '<p class="meta-line">' + carrierMeta + "</p>" : "")
       : "";
     app.innerHTML =
-      '<section class="card search-card">' +
+      '<section class="card search-card" id="search-card">' +
       '<div class="search-top">' +
         (function () {
-          const kind = state.sourceKind || "";
-          let listHtml = "";
-          if (!kind) {
-            listHtml = '<p class="source-hint">בחרו למעלה אם ההצעה היא מחברת ספנות או מסוכן. אחר כך יופיעו כאן רק האפשרויות הרלוונטיות, בלי רשימה ארוכה שנגללת.</p>';
-          } else if (kind === "carrier") {
-            const chips = carriers.map(function (c) {
-              const on = !!(carrier && carrier.id === c.id);
-              return '<button type="button" class="source-chip" data-pick-carrier="' + esc(c.id) + '" aria-pressed="' + on + '">' + esc(c.name) + "</button>";
-            }).join("");
-            listHtml = '<div class="source-list"><div class="fld-label" id="source-list-label">בחרו חברת ספנות</div><div class="source-chips carriers" role="group" aria-labelledby="source-list-label">' + chips + "</div></div>";
-          } else if (kind === "agent") {
-            const chips = AGENTS.map(function (a) {
-              const on = !!(selectedAgent && selectedAgent.id === a.id);
-              return '<button type="button" class="source-chip" data-pick-agent="' + esc(a.id) + '" aria-pressed="' + on + '">' + esc(a.name) + '<span class="chip-meta">סוכן</span></button>';
-            }).join("");
-            listHtml = '<div class="source-list"><div class="fld-label" id="source-list-label">בחרו סוכן</div><div class="source-chips agents" role="group" aria-labelledby="source-list-label">' + chips + "</div></div>";
-          }
-          const originPh = hasSource
-            ? "הקלידו אות לחיפוש או בחרו מהרשימה"
-            : (kind === "agent" ? "בחרו קודם סוכן" : (kind === "carrier" ? "בחרו קודם חברת ספנות" : "בחרו קודם חברת ספנות או סוכן"));
-          return '<div class="source-picker">' +
-            '<div class="source-toggle" id="source-toggle" role="group" aria-label="סוג מקור">' +
-              '<button type="button" id="source-kind-carrier" aria-pressed="' + (kind === "carrier") + '">חברת ספנות</button>' +
-              '<button type="button" id="source-kind-agent" aria-pressed="' + (kind === "agent") + '">סוכן</button>' +
-            "</div>" + listHtml +
-            (!isCompare && carrier && versionsFor(carrier.id).length ? historyLinkHtml(carrier) : "") +
-            (!isCompare && carrier ? noticeBannerHtml(carrier, shipIso, selectedOrigin, null) : "") +
-          "</div>" +
-          '<div class="origin-combo" id="origin-combo">' +
+          const originPh = "הקלידו אות לחיפוש או בחרו מהרשימה";
+          return '<div class="origin-combo" id="origin-combo">' +
           '<label class="fld" for="origin-input" id="origin-field-label">' + (hasSource ? ("נמל מוצא (" + origins.length + " במחירון)") : "נמל מוצא") + "</label>" +
-          '<input type="text" id="origin-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="origin-list" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="' + originPh + '" value="' + esc(selectedOrigin ? originChoiceLabel(selectedOrigin) : "") + '"' + (!hasSource ? " disabled" : "") + '>';
+          '<input type="text" id="origin-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="origin-list" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="' + originPh + '" value="' + esc(selectedOrigin ? originChoiceLabel(selectedOrigin) : "") + '">';
         })() +
           '<ul id="origin-list" class="origin-list" role="listbox" hidden></ul>' +
         "</div>" +
@@ -4777,46 +5034,6 @@
       state.noticeOpen = false;
       state.noticeId = "";
     }
-    const kindCarrierBtn = $("source-kind-carrier");
-    const kindAgentBtn = $("source-kind-agent");
-    if (kindCarrierBtn) kindCarrierBtn.addEventListener("click", function () {
-      if (state.sourceKind === "carrier") return;
-      resetSourceTransient();
-      state.sourceKind = "carrier";
-      state.agentId = "";
-      state.carrierId = "";
-      render();
-    });
-    if (kindAgentBtn) kindAgentBtn.addEventListener("click", function () {
-      if (state.sourceKind === "agent") return;
-      resetSourceTransient();
-      state.sourceKind = "agent";
-      state.carrierId = "";
-      state.agentId = "";
-      render();
-    });
-    document.querySelectorAll("[data-pick-carrier]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const id = btn.getAttribute("data-pick-carrier");
-        if (state.carrierId === id) return;
-        resetSourceTransient();
-        state.sourceKind = "carrier";
-        state.carrierId = id;
-        state.agentId = "";
-        render();
-      });
-    });
-    document.querySelectorAll("[data-pick-agent]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const id = btn.getAttribute("data-pick-agent");
-        if (state.agentId === id) return;
-        resetSourceTransient();
-        state.sourceKind = "agent";
-        state.agentId = id;
-        state.carrierId = "";
-        render();
-      });
-    });
     const originInput = $("origin-input");
     if (originInput) {
       originInput.addEventListener("focus", function () {
@@ -5046,6 +5263,7 @@
       copyCompareEl.addEventListener("click", function () {
         const chunks = compareEntries.map(function (e) {
           if (e.kind === "agent") return agentQuoteText(e.agentRow, selectedOrigin, state.dest, shipIso);
+          if (e.kind === "spot") return spotQuoteText(e.offer, e.sailing, selectedOrigin, state.dest);
           return quoteText(e.ctx.displayCarrier, selectedOrigin, state.dest, e.ctx.quoteRate, qty, markup, shipIso, !e.ctx.validRate, e.ctx.quoteOffers);
         });
         writeCopiedText(chunks.join("\n\n==========\n\n"), "all");
