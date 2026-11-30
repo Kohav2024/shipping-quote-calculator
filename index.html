@@ -760,6 +760,16 @@
     }
     .compare-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .compare-hint { margin: 8px 0 0; font-size: 0.88rem; color: var(--muted); }
+    details.compare-hint > summary {
+      cursor: pointer;
+      list-style-position: inside;
+      padding: 8px 0;
+      min-height: 44px;
+      color: var(--navy);
+      font-weight: 650;
+      -webkit-tap-highlight-color: transparent;
+    }
+    details.compare-hint > p { margin: 6px 0 0; color: var(--muted); }
     .compare-item { margin: 0; }
     .compare-row {
       display: flex;
@@ -1214,10 +1224,10 @@
     <footer class="note">כלי פנימי להצעת מחיר ממחירון. התעריפים כפופים לתוקף, למקום פנוי ולתנאי החברה.</footer>
   </div>
   <noscript><p class="wrap">יש להפעיל JavaScript כדי להשתמש במחשבון.</p></noscript>
-  <script src="data/index.js?v=search-first-20261130"></script>
-  <script src="data/notices.js?v=search-first-20261130"></script>
-  <script src="data/spots.js?v=search-first-20261130"></script>
-  <script src="data/schedules.js?v=search-first-20261130"></script>
+  <script src="data/index.js?v=hint-collapse-20261130"></script>
+  <script src="data/notices.js?v=hint-collapse-20261130"></script>
+  <script src="data/spots.js?v=hint-collapse-20261130"></script>
+  <script src="data/schedules.js?v=hint-collapse-20261130"></script>
   <script>
 (function () {
   const DATA = window.QUOTE_INDEX;
@@ -2131,6 +2141,7 @@
     versionOverride: {},
     historyOpen: false,
     extrasOpen: false,
+    hintOpen: false,
     calOpen: false,
     calYear: null,
     calMonth: null,
@@ -2163,6 +2174,7 @@
     state.versionOverride = {};
     state.historyOpen = false;
     state.extrasOpen = false;
+    state.hintOpen = false;
     state.calOpen = false;
     state.calYear = null;
     state.calMonth = null;
@@ -2316,7 +2328,7 @@
     }
     return new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=search-first-20261130";
+      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=hint-collapse-20261130";
       s.async = true;
       s.onload = function () {
         const pack = window.QUOTE_PACK && window.QUOTE_PACK[meta.id];
@@ -4065,7 +4077,7 @@
     }
     return new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=search-first-20261130";
+      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=hint-collapse-20261130";
       s.async = true;
       s.onload = function () {
         const pack = window.AGENT_PACK && window.AGENT_PACK[meta.id];
@@ -4903,9 +4915,10 @@
           '<div class="card" id="compare-head"><div class="card-head"><h2>תוצאות · מהזול ליקר</h2>' +
           (compareEntries.length ? '<button type="button" class="btn' + (copiedAll ? " ok" : "") + '" id="copy-compare-btn">' + (copiedAll ? "התוצאות הועתקו" : "העתק תוצאות") + "</button>" : "") +
           "</div>" + (carrierMeta ? '<p class="meta-line">' + carrierMeta + "</p>" : "") + routeLine + "</div>" +
-          (compareEntries.length ? '<p class="compare-hint">' + esc(compareEntries.some(function (e) { return e.kind === "agent" || e.kind === "spot"; })
-            ? COMPARE_MIXED_HINT
-            : "מהזול ליקר, לפי סה״כ למכולה. לחצו על שורה לפירוט.") + '</p><div class="compare-list" id="compare-list">' + compareEntries.map(compareRowHtml).join("") + "</div>" : '<div class="card"><div class="callout warn"><strong>אין הצעה למסלול זה</strong>למסלול, סוג המכולה והתאריך שנבחרו אין שורה במחירונים, אצל הסוכנים או במחירי הספוט שנטענו.</div></div>') +
+          (compareEntries.length ? (compareEntries.some(function (e) { return e.kind === "agent" || e.kind === "spot"; })
+            ? '<details class="compare-hint" id="compare-hint"' + (state.hintOpen ? " open" : "") + '><summary>שימו לב: המחירים מחושבים על בסיסים שונים, בדקו מה כלול לפני הצעה ללקוח</summary><p>' + esc(COMPARE_MIXED_HINT) + '</p></details>'
+            : '<p class="compare-hint">' + esc("מהזול ליקר, לפי סה״כ למכולה. לחצו על שורה לפירוט.") + '</p>') +
+          '<div class="compare-list" id="compare-list">' + compareEntries.map(compareRowHtml).join("") + "</div>" : '<div class="card"><div class="callout warn"><strong>אין הצעה למסלול זה</strong>למסלול, סוג המכולה והתאריך שנבחרו אין שורה במחירונים, אצל הסוכנים או במחירי הספוט שנטענו.</div></div>') +
           (compareMissing.length ? '<p class="compare-missing">אין תעריף אצל: ' + esc(compareMissing.map(function (c) { return c.nameHe; }).join(" · ")) + ".</p>" : "") +
           copyFallbackHtml +
           "</section>";
@@ -5272,6 +5285,10 @@
     const extrasPanel = $("extras-panel");
     if (extrasPanel) {
       extrasPanel.addEventListener("toggle", function () { state.extrasOpen = extrasPanel.open; });
+    }
+    const hintEl = $("compare-hint");
+    if (hintEl) {
+      hintEl.addEventListener("toggle", function () { state.hintOpen = hintEl.open; });
     }
     const histLink = $("history-link");
     if (histLink) {
