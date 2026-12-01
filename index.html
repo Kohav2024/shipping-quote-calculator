@@ -1131,7 +1131,7 @@
     }
 
     .origin-combo { position: relative; margin-top: 12px; }
-    #origin-input { direction: ltr; text-align: left; }
+    #origin-input { text-align: start; unicode-bidi: plaintext; }
     .origin-list {
       position: absolute;
       z-index: 50;
@@ -1224,10 +1224,10 @@
     <footer class="note">כלי פנימי להצעת מחיר ממחירון. התעריפים כפופים לתוקף, למקום פנוי ולתנאי החברה.</footer>
   </div>
   <noscript><p class="wrap">יש להפעיל JavaScript כדי להשתמש במחשבון.</p></noscript>
-  <script src="data/index.js?v=hint-collapse-20261130"></script>
-  <script src="data/notices.js?v=hint-collapse-20261130"></script>
-  <script src="data/spots.js?v=hint-collapse-20261130"></script>
-  <script src="data/schedules.js?v=hint-collapse-20261130"></script>
+  <script src="data/index.js?v=he-port-search-20261201"></script>
+  <script src="data/notices.js?v=he-port-search-20261201"></script>
+  <script src="data/spots.js?v=he-port-search-20261201"></script>
+  <script src="data/schedules.js?v=he-port-search-20261201"></script>
   <script>
 (function () {
   const DATA = window.QUOTE_INDEX;
@@ -1573,7 +1573,7 @@
     return s;
   }
   function searchNorm(s) {
-    return String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
+    return String(s || "").toLowerCase().replace(/['\u2018\u2019\u05F3\u05F4`]/g, "").replace(/\s+/g, " ").trim();
   }
   function searchWords(s) {
     return searchNorm(s).split(/[\s,\/_.()\-]+/).filter(Boolean);
@@ -1581,14 +1581,20 @@
   function originRank(o, q) {
     if (!q) return 1;
     const nq = searchNorm(q);
+    if (!nq) return 1;
     const name = searchNorm(o.name);
     const bare = searchNorm(portBare(o.name));
-    if (name.startsWith(nq) || bare.startsWith(nq)) return 1;
-    if (searchWords(o.name).some(function (w) { return w.startsWith(nq); })) return 2;
     const he = searchNorm(o.originHe || "");
     const en = searchNorm(o.originEn || "");
+    if (name.startsWith(nq) || bare.startsWith(nq) || (he && he.startsWith(nq)) || (en && en.startsWith(nq))) return 1;
+    if (searchWords(o.name).some(function (w) { return w.startsWith(nq); })) return 2;
+    if (searchWords(o.originHe || "").some(function (w) { return w.startsWith(nq); })) return 2;
+    if (searchWords(o.originEn || "").some(function (w) { return w.startsWith(nq); })) return 2;
     if ((he && he.indexOf(nq) >= 0) || (en && en.indexOf(nq) >= 0)) return 2;
-    if (o.aliases && o.aliases.some(function (al) { return searchNorm(al).indexOf(nq) >= 0; })) return 2;
+    if (o.aliases && o.aliases.some(function (al) {
+      const na = searchNorm(al);
+      return na.startsWith(nq) || na.indexOf(nq) >= 0;
+    })) return 2;
     if (o.pol && searchNorm(portBare(o.pol)).startsWith(nq)) return 3;
     return 0;
   }
@@ -2328,7 +2334,7 @@
     }
     return new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=hint-collapse-20261130";
+      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=he-port-search-20261201";
       s.async = true;
       s.onload = function () {
         const pack = window.QUOTE_PACK && window.QUOTE_PACK[meta.id];
@@ -2588,7 +2594,7 @@
   function originItemHtml(o, active) {
     const route = (o.kind === "inland" ? "דרך " + o.pol : "") + (o.routing ? ((o.kind === "inland" ? " · " : "") + o.routing) : "");
     return '<li><button type="button" class="origin-item' + (active ? " is-active" : "") + '" role="option" id="origin-opt-' + esc(o.id) + '" data-id="' + esc(o.id) + '" aria-selected="' + (active ? "true" : "false") + '">' +
-      '<span class="oname">' + esc(o.name) + '</span>' +
+      '<span class="oname">' + esc((o.originHe && o.originEn) ? (o.originHe + " (" + o.originEn + ")") : (o.originHe || o.name)) + '</span>' +
       (o.countryHe || o.countryEn ? '<span class="ocountry">' + esc(o.countryHe || o.countryEn) + "</span>" : "") +
       (route ? '<span class="oroute">' + esc(route) + "</span>" : "") +
       "</button></li>";
@@ -4077,7 +4083,7 @@
     }
     return new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=hint-collapse-20261130";
+      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=he-port-search-20261201";
       s.async = true;
       s.onload = function () {
         const pack = window.AGENT_PACK && window.AGENT_PACK[meta.id];
@@ -4135,37 +4141,68 @@
     });
     return out;
   }
+  function mergeOriginNames(target, src) {
+    if (!target || !src) return;
+    if (!String(target.originHe || "").trim() && src.originHe) target.originHe = src.originHe;
+    else if (src.originHe && src.originHe !== target.originHe) {
+      target.aliases = (target.aliases || []).slice();
+      if (target.aliases.indexOf(src.originHe) < 0) target.aliases.push(src.originHe);
+    }
+    if (!String(target.originEn || "").trim() && src.originEn) target.originEn = src.originEn;
+    else if (src.originEn && src.originEn !== target.originEn) {
+      target.aliases = (target.aliases || []).slice();
+      if (target.aliases.indexOf(src.originEn) < 0) target.aliases.push(src.originEn);
+    }
+    if (src.aliases && src.aliases.length) {
+      target.aliases = (target.aliases || []).slice();
+      src.aliases.forEach(function (al) {
+        if (al && target.aliases.indexOf(al) < 0) target.aliases.push(al);
+      });
+    }
+  }
   function agentOriginList(filterAgentId, filterCarrierId) {
     const map = {};
     agentOffersFromPacks(filterAgentId).forEach(function (x) {
       if (filterCarrierId && x.offer.carrierId !== filterCarrierId) return;
       (x.offer.rates || []).forEach(function (r) {
         const key = r.originKey;
-        if (!key || map[key]) return;
-        map[key] = {
-          id: "agent-origin::" + key,
-          name: r.originName || (key + ", CN"),
-          pol: r.originName || (key + ", CN"),
-          countryHe: COUNTRY_HE.CN || "סין",
-          countryEn: (COUNTRY_EN && COUNTRY_EN.CN) || "China",
-          iso: "CN",
-          unlocode: "",
-          kind: "port",
-          mode: null,
-          mot: null,
-          routing: null,
-          originHe: r.originHe || "",
-          originEn: r.originEn || "",
-          aliases: r.aliases || []
-        };
+        if (!key) return;
+        if (!map[key]) {
+          map[key] = {
+            id: "agent-origin::" + key,
+            name: r.originName || (key + ", CN"),
+            pol: r.originName || (key + ", CN"),
+            countryHe: COUNTRY_HE.CN || "סין",
+            countryEn: (COUNTRY_EN && COUNTRY_EN.CN) || "China",
+            iso: "CN",
+            unlocode: "",
+            kind: "port",
+            mode: null,
+            mot: null,
+            routing: null,
+            originHe: r.originHe || "",
+            originEn: r.originEn || "",
+            aliases: (r.aliases || []).slice()
+          };
+        } else {
+          mergeOriginNames(map[key], { originHe: r.originHe || "", originEn: r.originEn || "", aliases: r.aliases || [] });
+        }
       });
     });
     return Object.keys(map).map(function (k) { return map[k]; });
   }
   function mergeOriginsWithAgents(origins, agentOrigins) {
+    function mergeKeySet(o) {
+      const set = originKeySet(o && o.name);
+      if (o && o.originEn) Object.assign(set, originKeySet(o.originEn));
+      ((o && o.aliases) || []).forEach(function (al) { Object.assign(set, originKeySet(al)); });
+      return set;
+    }
     const out = (origins || []).slice();
     (agentOrigins || []).forEach(function (ao) {
-      if (!out.some(function (o) { return sameOriginFamily(o, ao); })) out.push(ao);
+      const matches = out.filter(function (o) { return keysIntersect(mergeKeySet(o), mergeKeySet(ao)); });
+      if (!matches.length) out.push(ao);
+      else matches.forEach(function (o) { mergeOriginNames(o, ao); });
     });
     out.sort(function (a, b) {
       const c = (a.countryHe || "").localeCompare(b.countryHe || "", "he");
@@ -4996,7 +5033,7 @@
           const originPh = "הקלידו אות לחיפוש או בחרו מהרשימה";
           return '<div class="origin-combo" id="origin-combo">' +
           '<label class="fld" for="origin-input" id="origin-field-label">' + (hasSource ? ("נמל מוצא (" + origins.length + " במחירון)") : "נמל מוצא") + "</label>" +
-          '<input type="text" id="origin-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="origin-list" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="' + originPh + '" value="' + esc(selectedOrigin ? originChoiceLabel(selectedOrigin) : "") + '">';
+          '<input type="text" id="origin-input" dir="auto" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="origin-list" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="' + originPh + '" value="' + esc(selectedOrigin ? originChoiceLabel(selectedOrigin) : "") + '">';
         })() +
           '<ul id="origin-list" class="origin-list" role="listbox" hidden></ul>' +
         "</div>" +
