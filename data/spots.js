@@ -318,5 +318,379 @@ window.AGENT_SPOTS = [
         ]
       }
     ]
+  },
+  {
+    id: "utrust-one-ningbo-haifa-40hq-2026-12-01",
+    carrierId: "one",
+    carrierName: "ONE",
+    originKey: "NINGBO",
+    originHe: "נינגבו",
+    originEn: "Ningbo",
+    dests: ["HAIFA"],
+    destOnly: true,
+    source: "מסוכן",
+    agentName: "UTRUST",
+    received: "2026-12-01",
+    issuedApprox: true,
+    ft: 14,
+    tt: null,
+    cutoff: "2026-12-02",
+    cutoffKind: "si",
+    cutoffLabelHe: "חתך SI (SI cut off)",
+    noMsdsBattery: false,
+    weightLimit: null,
+    ows: null,
+    cancelFee: {"amount": 400, "ccy": "USD", "typ": "40HQ"},
+    notesHe: [
+      "יעד חיפה בלבד. ETD 07.12.2026. חתך SI (SI cut off): 02.12.2026. ההפלגה מוצגת כשתאריך ה-BL הוא עד החתך (כולל) ועד ה-ETD (כולל).",
+      "זמינות: 5*40HQ.",
+      "14 ימי שהייה חופשיים. לא צוין זמן טרנזיט.",
+      "המחיר החדש חל על הזמנות חדשות בלבד, מהיום. לא צוין תאריך מייל; התקבל 01.12.2026 (תאריך הנפקה בקירוב).",
+      "דמי ביטול: USD400/40HQ (לא נוספו לסה״כ).",
+      "המקום המאושר משתנה מהר מאוד; אם צריך, יש לבקש מהסוכן שיריין מקום מיד.",
+      "הסכום המוצג הוא הובלה ימית (OF) בלבד. לא צוינה עמלת סוכן במייל זה, ולא נוספה."
+    ],
+    original: "Dear All,\n\nGood day.\nWe have also got some spaces in hands, the rate is very good, if you have any request can match the sailing, let us know~\n\nCarrier | POL | POD | Volume | OF | ETD | SI cut off date | free days\nONE | NINGBO | HAIFA | 5*40HQ | 6200 | 12.07 | 12.02 | 14\nMSK | XINGANG | ASHDOD | lots of 40HQ | 5950 | 12.05 | 12.01 | 14\nMSK | XINGANG | ASHDOD | lots of 20GP | 4500 + OWS if has | 12.05 | 12.01 | 14\nMSK | ZHAOQING | ASHDOD | lots of 20GP | 4600 + OWS if has | 12.05 | 12.03 | 14\nPA | ZHAOQING | ASHDOD | lots of 20GP | 5100 include OWS | 12.07 | 12.05 | 14\nPA | SANSHUI | ASHDOD | lots of 20GP | 5100 include OWS | 12.06 | 12.04 | 14\nONE (fabric cargo) | Shanghai | ASHDOD | 2*40HQ | 6000 | 12.12 | 12.07 | 14\nONE (fabric cargo) | Ningbo | ASHDOD | 1*40HQ | 6000 | 12.12 | 12.07 | 14\n\nRemark:\n1, this new price only effective for new bookings from today!\n2, Cancellation fee USD400/40HQ\n3, Confirmed space change very fast, if you need it, pls let us make space reservation in the first time!\n\nDates in the table (12.07, 12.02, …, 12.12) are read as December 2026: SI cut off is always before ETD in the same month, and the screenshot was added on 01.12.2026. No email date was shown. No delayed ETD was given.",
+    sailings: [
+      {
+        of: 6200,
+        ccy: "USD",
+        typ: "40HQ",
+        etd: "2026-12-07",
+        etdDelayed: null,
+        availability: [
+          { dest: "HAIFA", typ: "40HQ", qty: 5 }
+        ]
+      }
+    ]
+  },
+  {
+    id: "utrust-msk-xingang-ashdod-40hq-2026-12-01",
+    carrierId: "msk",
+    carrierName: "MSK",
+    originKey: "XINGANG",
+    originAliases: ["TIANJIN", "TIANJIN XINGANG PT"],
+    originHe: "טיאנג'ין",
+    originEn: "Tianjin / Xingang",
+    dests: ["ASHDOD"],
+    destOnly: true,
+    source: "מסוכן",
+    agentName: "UTRUST",
+    received: "2026-12-01",
+    issuedApprox: true,
+    ft: 14,
+    tt: null,
+    cutoff: "2026-12-01",
+    cutoffKind: "si",
+    cutoffLabelHe: "חתך SI (SI cut off)",
+    noMsdsBattery: false,
+    weightLimit: null,
+    ows: null,
+    cancelFee: {"amount": 400, "ccy": "USD", "typ": "40HQ"},
+    notesHe: [
+      "יעד אשדוד בלבד. ETD 05.12.2026. חתך SI (SI cut off): 01.12.2026. ההפלגה מוצגת כשתאריך ה-BL הוא עד החתך (כולל) ועד ה-ETD (כולל).",
+      "זמינות: lots of 40HQ (לא צוין מספר יחידות, ולא הומצא).",
+      "14 ימי שהייה חופשיים. לא צוין זמן טרנזיט.",
+      "המחיר החדש חל על הזמנות חדשות בלבד, מהיום. לא צוין תאריך מייל; התקבל 01.12.2026 (תאריך הנפקה בקירוב).",
+      "דמי ביטול: USD400/40HQ (לא נוספו לסה״כ).",
+      "המקום המאושר משתנה מהר מאוד; אם צריך, יש לבקש מהסוכן שיריין מקום מיד.",
+      "הסכום המוצג הוא הובלה ימית (OF) בלבד. לא צוינה עמלת סוכן במייל זה, ולא נוספה."
+    ],
+    original: "Dear All,\n\nGood day.\nWe have also got some spaces in hands, the rate is very good, if you have any request can match the sailing, let us know~\n\nCarrier | POL | POD | Volume | OF | ETD | SI cut off date | free days\nONE | NINGBO | HAIFA | 5*40HQ | 6200 | 12.07 | 12.02 | 14\nMSK | XINGANG | ASHDOD | lots of 40HQ | 5950 | 12.05 | 12.01 | 14\nMSK | XINGANG | ASHDOD | lots of 20GP | 4500 + OWS if has | 12.05 | 12.01 | 14\nMSK | ZHAOQING | ASHDOD | lots of 20GP | 4600 + OWS if has | 12.05 | 12.03 | 14\nPA | ZHAOQING | ASHDOD | lots of 20GP | 5100 include OWS | 12.07 | 12.05 | 14\nPA | SANSHUI | ASHDOD | lots of 20GP | 5100 include OWS | 12.06 | 12.04 | 14\nONE (fabric cargo) | Shanghai | ASHDOD | 2*40HQ | 6000 | 12.12 | 12.07 | 14\nONE (fabric cargo) | Ningbo | ASHDOD | 1*40HQ | 6000 | 12.12 | 12.07 | 14\n\nRemark:\n1, this new price only effective for new bookings from today!\n2, Cancellation fee USD400/40HQ\n3, Confirmed space change very fast, if you need it, pls let us make space reservation in the first time!\n\nDates in the table (12.07, 12.02, …, 12.12) are read as December 2026: SI cut off is always before ETD in the same month, and the screenshot was added on 01.12.2026. No email date was shown. No delayed ETD was given.",
+    sailings: [
+      {
+        of: 5950,
+        ccy: "USD",
+        typ: "40HQ",
+        etd: "2026-12-05",
+        etdDelayed: null,
+        availability: [
+          { dest: "ASHDOD", typ: "40HQ", text: "lots of 40HQ" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "utrust-msk-xingang-ashdod-20gp-2026-12-01",
+    carrierId: "msk",
+    carrierName: "MSK",
+    originKey: "XINGANG",
+    originAliases: ["TIANJIN", "TIANJIN XINGANG PT"],
+    originHe: "טיאנג'ין",
+    originEn: "Tianjin / Xingang",
+    dests: ["ASHDOD"],
+    destOnly: true,
+    source: "מסוכן",
+    agentName: "UTRUST",
+    received: "2026-12-01",
+    issuedApprox: true,
+    ft: 14,
+    tt: null,
+    cutoff: "2026-12-01",
+    cutoffKind: "si",
+    cutoffLabelHe: "חתך SI (SI cut off)",
+    noMsdsBattery: false,
+    weightLimit: null,
+    ows: null,
+    owsNoteHe: "בגיליון: 4500 + OWS if has. תוספת OWS חלה אם יש OWS, אך לא צוין סכום, ולכן לא נוסף לסה״כ.",
+    cancelFee: null,
+    notesHe: [
+      "יעד אשדוד בלבד. ETD 05.12.2026. חתך SI (SI cut off): 01.12.2026. ההפלגה מוצגת כשתאריך ה-BL הוא עד החתך (כולל) ועד ה-ETD (כולל).",
+      "זמינות: lots of 20GP (לא צוין מספר יחידות, ולא הומצא).",
+      "ההובלה 4,500 USD. בגיליון נכתב + OWS if has — תוספת OWS חלה אם יש OWS, אך לא צוין סכום, ולכן לא נוסף לסה״כ.",
+      "דמי הביטול בגיליון צוינו כ-USD400/40HQ בלבד. לא צוין סכום למכולת 20GP, ולא הומצא.",
+      "14 ימי שהייה חופשיים. לא צוין זמן טרנזיט.",
+      "המחיר החדש חל על הזמנות חדשות בלבד, מהיום. לא צוין תאריך מייל; התקבל 01.12.2026 (תאריך הנפקה בקירוב).",
+      "דמי ביטול: USD400/40HQ (לא נוספו לסה״כ).",
+      "המקום המאושר משתנה מהר מאוד; אם צריך, יש לבקש מהסוכן שיריין מקום מיד.",
+      "הסכום המוצג הוא הובלה ימית (OF) בלבד. לא צוינה עמלת סוכן במייל זה, ולא נוספה."
+    ],
+    original: "Dear All,\n\nGood day.\nWe have also got some spaces in hands, the rate is very good, if you have any request can match the sailing, let us know~\n\nCarrier | POL | POD | Volume | OF | ETD | SI cut off date | free days\nONE | NINGBO | HAIFA | 5*40HQ | 6200 | 12.07 | 12.02 | 14\nMSK | XINGANG | ASHDOD | lots of 40HQ | 5950 | 12.05 | 12.01 | 14\nMSK | XINGANG | ASHDOD | lots of 20GP | 4500 + OWS if has | 12.05 | 12.01 | 14\nMSK | ZHAOQING | ASHDOD | lots of 20GP | 4600 + OWS if has | 12.05 | 12.03 | 14\nPA | ZHAOQING | ASHDOD | lots of 20GP | 5100 include OWS | 12.07 | 12.05 | 14\nPA | SANSHUI | ASHDOD | lots of 20GP | 5100 include OWS | 12.06 | 12.04 | 14\nONE (fabric cargo) | Shanghai | ASHDOD | 2*40HQ | 6000 | 12.12 | 12.07 | 14\nONE (fabric cargo) | Ningbo | ASHDOD | 1*40HQ | 6000 | 12.12 | 12.07 | 14\n\nRemark:\n1, this new price only effective for new bookings from today!\n2, Cancellation fee USD400/40HQ\n3, Confirmed space change very fast, if you need it, pls let us make space reservation in the first time!\n\nDates in the table (12.07, 12.02, …, 12.12) are read as December 2026: SI cut off is always before ETD in the same month, and the screenshot was added on 01.12.2026. No email date was shown. No delayed ETD was given.",
+    sailings: [
+      {
+        of: 4500,
+        ccy: "USD",
+        typ: "20GP",
+        etd: "2026-12-05",
+        etdDelayed: null,
+        availability: [
+          { dest: "ASHDOD", typ: "20GP", text: "lots of 20GP" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "utrust-msk-zhaoqing-ashdod-20gp-2026-12-01",
+    carrierId: "msk",
+    carrierName: "MSK",
+    originKey: "ZHAOQING (GD), CN",
+    originHe: "",
+    originEn: "Zhaoqing",
+    dests: ["ASHDOD"],
+    destOnly: true,
+    source: "מסוכן",
+    agentName: "UTRUST",
+    received: "2026-12-01",
+    issuedApprox: true,
+    ft: 14,
+    tt: null,
+    cutoff: "2026-12-03",
+    cutoffKind: "si",
+    cutoffLabelHe: "חתך SI (SI cut off)",
+    noMsdsBattery: false,
+    weightLimit: null,
+    ows: null,
+    owsNoteHe: "בגיליון: 4600 + OWS if has. תוספת OWS חלה אם יש OWS, אך לא צוין סכום, ולכן לא נוסף לסה״כ.",
+    cancelFee: null,
+    notesHe: [
+      "יעד אשדוד בלבד. ETD 05.12.2026. חתך SI (SI cut off): 03.12.2026. ההפלגה מוצגת כשתאריך ה-BL הוא עד החתך (כולל) ועד ה-ETD (כולל).",
+      "זמינות: lots of 20GP (לא צוין מספר יחידות, ולא הומצא).",
+      "ההובלה 4,600 USD. בגיליון נכתב + OWS if has — תוספת OWS חלה אם יש OWS, אך לא צוין סכום, ולכן לא נוסף לסה״כ.",
+      "דמי הביטול בגיליון צוינו כ-USD400/40HQ בלבד. לא צוין סכום למכולת 20GP, ולא הומצא.",
+      "14 ימי שהייה חופשיים. לא צוין זמן טרנזיט.",
+      "המחיר החדש חל על הזמנות חדשות בלבד, מהיום. לא צוין תאריך מייל; התקבל 01.12.2026 (תאריך הנפקה בקירוב).",
+      "דמי ביטול: USD400/40HQ (לא נוספו לסה״כ).",
+      "המקום המאושר משתנה מהר מאוד; אם צריך, יש לבקש מהסוכן שיריין מקום מיד.",
+      "הסכום המוצג הוא הובלה ימית (OF) בלבד. לא צוינה עמלת סוכן במייל זה, ולא נוספה."
+    ],
+    original: "Dear All,\n\nGood day.\nWe have also got some spaces in hands, the rate is very good, if you have any request can match the sailing, let us know~\n\nCarrier | POL | POD | Volume | OF | ETD | SI cut off date | free days\nONE | NINGBO | HAIFA | 5*40HQ | 6200 | 12.07 | 12.02 | 14\nMSK | XINGANG | ASHDOD | lots of 40HQ | 5950 | 12.05 | 12.01 | 14\nMSK | XINGANG | ASHDOD | lots of 20GP | 4500 + OWS if has | 12.05 | 12.01 | 14\nMSK | ZHAOQING | ASHDOD | lots of 20GP | 4600 + OWS if has | 12.05 | 12.03 | 14\nPA | ZHAOQING | ASHDOD | lots of 20GP | 5100 include OWS | 12.07 | 12.05 | 14\nPA | SANSHUI | ASHDOD | lots of 20GP | 5100 include OWS | 12.06 | 12.04 | 14\nONE (fabric cargo) | Shanghai | ASHDOD | 2*40HQ | 6000 | 12.12 | 12.07 | 14\nONE (fabric cargo) | Ningbo | ASHDOD | 1*40HQ | 6000 | 12.12 | 12.07 | 14\n\nRemark:\n1, this new price only effective for new bookings from today!\n2, Cancellation fee USD400/40HQ\n3, Confirmed space change very fast, if you need it, pls let us make space reservation in the first time!\n\nDates in the table (12.07, 12.02, …, 12.12) are read as December 2026: SI cut off is always before ETD in the same month, and the screenshot was added on 01.12.2026. No email date was shown. No delayed ETD was given.",
+    sailings: [
+      {
+        of: 4600,
+        ccy: "USD",
+        typ: "20GP",
+        etd: "2026-12-05",
+        etdDelayed: null,
+        availability: [
+          { dest: "ASHDOD", typ: "20GP", text: "lots of 20GP" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "utrust-pa-zhaoqing-ashdod-20gp-2026-12-01",
+    carrierId: "pa",
+    carrierName: "PA",
+    originKey: "ZHAOQING (GD), CN",
+    originHe: "",
+    originEn: "Zhaoqing",
+    dests: ["ASHDOD"],
+    destOnly: true,
+    source: "מסוכן",
+    agentName: "UTRUST",
+    received: "2026-12-01",
+    issuedApprox: true,
+    ft: 14,
+    tt: null,
+    cutoff: "2026-12-05",
+    cutoffKind: "si",
+    cutoffLabelHe: "חתך SI (SI cut off)",
+    noMsdsBattery: false,
+    weightLimit: null,
+    ows: null,
+    owsNoteHe: "בגיליון: 5100 include OWS. ה-OWS כלול במחיר, ולא נוסף דבר לסה״כ.",
+    cancelFee: null,
+    notesHe: [
+      "יעד אשדוד בלבד. ETD 07.12.2026. חתך SI (SI cut off): 05.12.2026. ההפלגה מוצגת כשתאריך ה-BL הוא עד החתך (כולל) ועד ה-ETD (כולל).",
+      "זמינות: lots of 20GP (לא צוין מספר יחידות, ולא הומצא).",
+      "ההובלה 5,100 USD. בגיליון נכתב 5100 include OWS — ה-OWS כלול במחיר, ולא נוסף דבר לסה״כ.",
+      "דמי הביטול בגיליון צוינו כ-USD400/40HQ בלבד. לא צוין סכום למכולת 20GP, ולא הומצא.",
+      "14 ימי שהייה חופשיים. לא צוין זמן טרנזיט.",
+      "המחיר החדש חל על הזמנות חדשות בלבד, מהיום. לא צוין תאריך מייל; התקבל 01.12.2026 (תאריך הנפקה בקירוב).",
+      "דמי ביטול: USD400/40HQ (לא נוספו לסה״כ).",
+      "המקום המאושר משתנה מהר מאוד; אם צריך, יש לבקש מהסוכן שיריין מקום מיד.",
+      "הסכום המוצג הוא הובלה ימית (OF) בלבד. לא צוינה עמלת סוכן במייל זה, ולא נוספה."
+    ],
+    original: "Dear All,\n\nGood day.\nWe have also got some spaces in hands, the rate is very good, if you have any request can match the sailing, let us know~\n\nCarrier | POL | POD | Volume | OF | ETD | SI cut off date | free days\nONE | NINGBO | HAIFA | 5*40HQ | 6200 | 12.07 | 12.02 | 14\nMSK | XINGANG | ASHDOD | lots of 40HQ | 5950 | 12.05 | 12.01 | 14\nMSK | XINGANG | ASHDOD | lots of 20GP | 4500 + OWS if has | 12.05 | 12.01 | 14\nMSK | ZHAOQING | ASHDOD | lots of 20GP | 4600 + OWS if has | 12.05 | 12.03 | 14\nPA | ZHAOQING | ASHDOD | lots of 20GP | 5100 include OWS | 12.07 | 12.05 | 14\nPA | SANSHUI | ASHDOD | lots of 20GP | 5100 include OWS | 12.06 | 12.04 | 14\nONE (fabric cargo) | Shanghai | ASHDOD | 2*40HQ | 6000 | 12.12 | 12.07 | 14\nONE (fabric cargo) | Ningbo | ASHDOD | 1*40HQ | 6000 | 12.12 | 12.07 | 14\n\nRemark:\n1, this new price only effective for new bookings from today!\n2, Cancellation fee USD400/40HQ\n3, Confirmed space change very fast, if you need it, pls let us make space reservation in the first time!\n\nDates in the table (12.07, 12.02, …, 12.12) are read as December 2026: SI cut off is always before ETD in the same month, and the screenshot was added on 01.12.2026. No email date was shown. No delayed ETD was given.",
+    sailings: [
+      {
+        of: 5100,
+        ccy: "USD",
+        typ: "20GP",
+        etd: "2026-12-07",
+        etdDelayed: null,
+        availability: [
+          { dest: "ASHDOD", typ: "20GP", text: "lots of 20GP" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "utrust-pa-sanshui-ashdod-20gp-2026-12-01",
+    carrierId: "pa",
+    carrierName: "PA",
+    originKey: "SANSHUI (GD), CN",
+    originHe: "",
+    originEn: "Sanshui",
+    dests: ["ASHDOD"],
+    destOnly: true,
+    source: "מסוכן",
+    agentName: "UTRUST",
+    received: "2026-12-01",
+    issuedApprox: true,
+    ft: 14,
+    tt: null,
+    cutoff: "2026-12-04",
+    cutoffKind: "si",
+    cutoffLabelHe: "חתך SI (SI cut off)",
+    noMsdsBattery: false,
+    weightLimit: null,
+    ows: null,
+    owsNoteHe: "בגיליון: 5100 include OWS. ה-OWS כלול במחיר, ולא נוסף דבר לסה״כ.",
+    cancelFee: null,
+    notesHe: [
+      "יעד אשדוד בלבד. ETD 06.12.2026. חתך SI (SI cut off): 04.12.2026. ההפלגה מוצגת כשתאריך ה-BL הוא עד החתך (כולל) ועד ה-ETD (כולל).",
+      "זמינות: lots of 20GP (לא צוין מספר יחידות, ולא הומצא).",
+      "ההובלה 5,100 USD. בגיליון נכתב 5100 include OWS — ה-OWS כלול במחיר, ולא נוסף דבר לסה״כ.",
+      "דמי הביטול בגיליון צוינו כ-USD400/40HQ בלבד. לא צוין סכום למכולת 20GP, ולא הומצא.",
+      "14 ימי שהייה חופשיים. לא צוין זמן טרנזיט.",
+      "המחיר החדש חל על הזמנות חדשות בלבד, מהיום. לא צוין תאריך מייל; התקבל 01.12.2026 (תאריך הנפקה בקירוב).",
+      "דמי ביטול: USD400/40HQ (לא נוספו לסה״כ).",
+      "המקום המאושר משתנה מהר מאוד; אם צריך, יש לבקש מהסוכן שיריין מקום מיד.",
+      "הסכום המוצג הוא הובלה ימית (OF) בלבד. לא צוינה עמלת סוכן במייל זה, ולא נוספה."
+    ],
+    original: "Dear All,\n\nGood day.\nWe have also got some spaces in hands, the rate is very good, if you have any request can match the sailing, let us know~\n\nCarrier | POL | POD | Volume | OF | ETD | SI cut off date | free days\nONE | NINGBO | HAIFA | 5*40HQ | 6200 | 12.07 | 12.02 | 14\nMSK | XINGANG | ASHDOD | lots of 40HQ | 5950 | 12.05 | 12.01 | 14\nMSK | XINGANG | ASHDOD | lots of 20GP | 4500 + OWS if has | 12.05 | 12.01 | 14\nMSK | ZHAOQING | ASHDOD | lots of 20GP | 4600 + OWS if has | 12.05 | 12.03 | 14\nPA | ZHAOQING | ASHDOD | lots of 20GP | 5100 include OWS | 12.07 | 12.05 | 14\nPA | SANSHUI | ASHDOD | lots of 20GP | 5100 include OWS | 12.06 | 12.04 | 14\nONE (fabric cargo) | Shanghai | ASHDOD | 2*40HQ | 6000 | 12.12 | 12.07 | 14\nONE (fabric cargo) | Ningbo | ASHDOD | 1*40HQ | 6000 | 12.12 | 12.07 | 14\n\nRemark:\n1, this new price only effective for new bookings from today!\n2, Cancellation fee USD400/40HQ\n3, Confirmed space change very fast, if you need it, pls let us make space reservation in the first time!\n\nDates in the table (12.07, 12.02, …, 12.12) are read as December 2026: SI cut off is always before ETD in the same month, and the screenshot was added on 01.12.2026. No email date was shown. No delayed ETD was given.",
+    sailings: [
+      {
+        of: 5100,
+        ccy: "USD",
+        typ: "20GP",
+        etd: "2026-12-06",
+        etdDelayed: null,
+        availability: [
+          { dest: "ASHDOD", typ: "20GP", text: "lots of 20GP" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "utrust-one-fabric-shanghai-ashdod-40hq-2026-12-01",
+    carrierId: "one",
+    carrierName: "ONE (fabric cargo)",
+    originKey: "SHANGHAI",
+    originHe: "שנחאי",
+    originEn: "Shanghai",
+    dests: ["ASHDOD"],
+    destOnly: true,
+    source: "מסוכן",
+    agentName: "UTRUST",
+    received: "2026-12-01",
+    issuedApprox: true,
+    ft: 14,
+    tt: null,
+    cutoff: "2026-12-07",
+    cutoffKind: "si",
+    cutoffLabelHe: "חתך SI (SI cut off)",
+    noMsdsBattery: false,
+    weightLimit: null,
+    ows: null,
+    cancelFee: {"amount": 400, "ccy": "USD", "typ": "40HQ"},
+    notesHe: [
+      "ONE (fabric cargo) — צוין בגיליון כמטען בד. יעד אשדוד בלבד. ETD 12.12.2026. חתך SI (SI cut off): 07.12.2026. ההפלגה מוצגת כשתאריך ה-BL הוא עד החתך (כולל) ועד ה-ETD (כולל).",
+      "זמינות: 2*40HQ.",
+      "14 ימי שהייה חופשיים. לא צוין זמן טרנזיט.",
+      "המחיר החדש חל על הזמנות חדשות בלבד, מהיום. לא צוין תאריך מייל; התקבל 01.12.2026 (תאריך הנפקה בקירוב).",
+      "דמי ביטול: USD400/40HQ (לא נוספו לסה״כ).",
+      "המקום המאושר משתנה מהר מאוד; אם צריך, יש לבקש מהסוכן שיריין מקום מיד.",
+      "הסכום המוצג הוא הובלה ימית (OF) בלבד. לא צוינה עמלת סוכן במייל זה, ולא נוספה."
+    ],
+    original: "Dear All,\n\nGood day.\nWe have also got some spaces in hands, the rate is very good, if you have any request can match the sailing, let us know~\n\nCarrier | POL | POD | Volume | OF | ETD | SI cut off date | free days\nONE | NINGBO | HAIFA | 5*40HQ | 6200 | 12.07 | 12.02 | 14\nMSK | XINGANG | ASHDOD | lots of 40HQ | 5950 | 12.05 | 12.01 | 14\nMSK | XINGANG | ASHDOD | lots of 20GP | 4500 + OWS if has | 12.05 | 12.01 | 14\nMSK | ZHAOQING | ASHDOD | lots of 20GP | 4600 + OWS if has | 12.05 | 12.03 | 14\nPA | ZHAOQING | ASHDOD | lots of 20GP | 5100 include OWS | 12.07 | 12.05 | 14\nPA | SANSHUI | ASHDOD | lots of 20GP | 5100 include OWS | 12.06 | 12.04 | 14\nONE (fabric cargo) | Shanghai | ASHDOD | 2*40HQ | 6000 | 12.12 | 12.07 | 14\nONE (fabric cargo) | Ningbo | ASHDOD | 1*40HQ | 6000 | 12.12 | 12.07 | 14\n\nRemark:\n1, this new price only effective for new bookings from today!\n2, Cancellation fee USD400/40HQ\n3, Confirmed space change very fast, if you need it, pls let us make space reservation in the first time!\n\nDates in the table (12.07, 12.02, …, 12.12) are read as December 2026: SI cut off is always before ETD in the same month, and the screenshot was added on 01.12.2026. No email date was shown. No delayed ETD was given.",
+    sailings: [
+      {
+        of: 6000,
+        ccy: "USD",
+        typ: "40HQ",
+        etd: "2026-12-12",
+        etdDelayed: null,
+        availability: [
+          { dest: "ASHDOD", typ: "40HQ", qty: 2 }
+        ]
+      }
+    ]
+  },
+  {
+    id: "utrust-one-fabric-ningbo-ashdod-40hq-2026-12-01",
+    carrierId: "one",
+    carrierName: "ONE (fabric cargo)",
+    originKey: "NINGBO",
+    originHe: "נינגבו",
+    originEn: "Ningbo",
+    dests: ["ASHDOD"],
+    destOnly: true,
+    source: "מסוכן",
+    agentName: "UTRUST",
+    received: "2026-12-01",
+    issuedApprox: true,
+    ft: 14,
+    tt: null,
+    cutoff: "2026-12-07",
+    cutoffKind: "si",
+    cutoffLabelHe: "חתך SI (SI cut off)",
+    noMsdsBattery: false,
+    weightLimit: null,
+    ows: null,
+    cancelFee: {"amount": 400, "ccy": "USD", "typ": "40HQ"},
+    notesHe: [
+      "ONE (fabric cargo) — צוין בגיליון כמטען בד. יעד אשדוד בלבד. ETD 12.12.2026. חתך SI (SI cut off): 07.12.2026. ההפלגה מוצגת כשתאריך ה-BL הוא עד החתך (כולל) ועד ה-ETD (כולל).",
+      "זמינות: 1*40HQ.",
+      "14 ימי שהייה חופשיים. לא צוין זמן טרנזיט.",
+      "המחיר החדש חל על הזמנות חדשות בלבד, מהיום. לא צוין תאריך מייל; התקבל 01.12.2026 (תאריך הנפקה בקירוב).",
+      "דמי ביטול: USD400/40HQ (לא נוספו לסה״כ).",
+      "המקום המאושר משתנה מהר מאוד; אם צריך, יש לבקש מהסוכן שיריין מקום מיד.",
+      "הסכום המוצג הוא הובלה ימית (OF) בלבד. לא צוינה עמלת סוכן במייל זה, ולא נוספה."
+    ],
+    original: "Dear All,\n\nGood day.\nWe have also got some spaces in hands, the rate is very good, if you have any request can match the sailing, let us know~\n\nCarrier | POL | POD | Volume | OF | ETD | SI cut off date | free days\nONE | NINGBO | HAIFA | 5*40HQ | 6200 | 12.07 | 12.02 | 14\nMSK | XINGANG | ASHDOD | lots of 40HQ | 5950 | 12.05 | 12.01 | 14\nMSK | XINGANG | ASHDOD | lots of 20GP | 4500 + OWS if has | 12.05 | 12.01 | 14\nMSK | ZHAOQING | ASHDOD | lots of 20GP | 4600 + OWS if has | 12.05 | 12.03 | 14\nPA | ZHAOQING | ASHDOD | lots of 20GP | 5100 include OWS | 12.07 | 12.05 | 14\nPA | SANSHUI | ASHDOD | lots of 20GP | 5100 include OWS | 12.06 | 12.04 | 14\nONE (fabric cargo) | Shanghai | ASHDOD | 2*40HQ | 6000 | 12.12 | 12.07 | 14\nONE (fabric cargo) | Ningbo | ASHDOD | 1*40HQ | 6000 | 12.12 | 12.07 | 14\n\nRemark:\n1, this new price only effective for new bookings from today!\n2, Cancellation fee USD400/40HQ\n3, Confirmed space change very fast, if you need it, pls let us make space reservation in the first time!\n\nDates in the table (12.07, 12.02, …, 12.12) are read as December 2026: SI cut off is always before ETD in the same month, and the screenshot was added on 01.12.2026. No email date was shown. No delayed ETD was given.",
+    sailings: [
+      {
+        of: 6000,
+        ccy: "USD",
+        typ: "40HQ",
+        etd: "2026-12-12",
+        etdDelayed: null,
+        availability: [
+          { dest: "ASHDOD", typ: "40HQ", qty: 1 }
+        ]
+      }
+    ]
   }
 ];

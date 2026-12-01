@@ -1224,10 +1224,10 @@
     <footer class="note">כלי פנימי להצעת מחיר ממחירון. התעריפים כפופים לתוקף, למקום פנוי ולתנאי החברה.</footer>
   </div>
   <noscript><p class="wrap">יש להפעיל JavaScript כדי להשתמש במחשבון.</p></noscript>
-  <script src="data/index.js?v=unitex-hpl-20261201"></script>
-  <script src="data/notices.js?v=unitex-hpl-20261201"></script>
-  <script src="data/spots.js?v=unitex-hpl-20261201"></script>
-  <script src="data/schedules.js?v=unitex-hpl-20261201"></script>
+  <script src="data/index.js?v=utrust-spots-20261201"></script>
+  <script src="data/notices.js?v=utrust-spots-20261201"></script>
+  <script src="data/spots.js?v=utrust-spots-20261201"></script>
+  <script src="data/schedules.js?v=utrust-spots-20261201"></script>
   <script>
 (function () {
   const DATA = window.QUOTE_INDEX;
@@ -2334,7 +2334,7 @@
     }
     return new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=unitex-hpl-20261201";
+      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=utrust-spots-20261201";
       s.async = true;
       s.onload = function () {
         const pack = window.QUOTE_PACK && window.QUOTE_PACK[meta.id];
@@ -3410,13 +3410,27 @@
     if (offer.destOnly) s += " בלבד";
     return s;
   }
+  function spotCutoffLabel(offer) {
+    return (offer && offer.cutoffLabelHe) || "חתך (Cut-off)";
+  }
+  function spotCutoffShort(offer) {
+    if (offer && offer.cutoffKind === "si") return "חתך SI";
+    if (offer && offer.cutoffLabelShortHe) return offer.cutoffLabelShortHe;
+    return "חתך";
+  }
+    function availUnits(a, html) {
+    let units;
+    if (a.text) units = html ? ltrHtml(a.text) : String(a.text);
+    else if (a.qty != null && a.qty !== "") units = html ? ltrHtml(a.qty + "×" + typLabel(a.typ)) : (a.qty + "×" + typLabel(a.typ));
+    else units = html ? typHtml(a.typ) : typLabel(a.typ);
+    const dest = DEST_HE[a.dest] || a.dest;
+    let s = units + " " + (html ? esc(dest) : dest);
+    if (a.inHand) s += " (ביד)";
+    return s;
+  }
   function availHtml(items) {
     if (!items || !items.length) return "לא צוין";
-    return items.map(function (a) {
-      let t = ltrHtml(a.qty + "×" + typLabel(a.typ)) + " " + esc(DEST_HE[a.dest] || a.dest);
-      if (a.inHand) t += " (ביד)";
-      return t;
-    }).join(" · ");
+    return items.map(function (a) { return availUnits(a, true); }).join(" · ");
   }
   function restrictHtml(offer) {
     const parts = [];
@@ -3428,8 +3442,11 @@
   }
   function owsHtml(offer) {
     const o = offer.ows;
-    if (!o) return "לא צוין";
-    return ltrHtml(money(o.amount, o.ccy) + " / " + typLabel(o.typ)) + " למטען ≥ " + o.minTons + " טון";
+    if (o && o.amount != null) {
+      return ltrHtml(money(o.amount, o.ccy) + " / " + typLabel(o.typ)) + " למטען ≥ " + o.minTons + " טון";
+    }
+    if (offer.owsNoteHe) return esc(offer.owsNoteHe);
+    return "לא צוין";
   }
   function cancelHtml(offer) {
     const c = offer.cancelFee;
@@ -3482,11 +3499,7 @@
   }
   function availPlain(items) {
     if (!items || !items.length) return "לא צוין";
-    return items.map(function (a) {
-      let t = a.qty + "×" + typLabel(a.typ) + " " + (DEST_HE[a.dest] || a.dest);
-      if (a.inHand) t += " (ביד)";
-      return t;
-    }).join(" · ");
+    return items.map(function (a) { return availUnits(a, false); }).join(" · ");
   }
   function spotValidityNote(offer) {
     const notes = offer.notesHe || [];
@@ -3544,7 +3557,7 @@
     html += '<dl class="spot-facts">';
     html += "<div><dt>ימים חופשיים (FT)</dt><dd>" + (offer.ft != null ? offer.ft : "לא צוין") + "</dd></div>";
     html += "<div><dt>טרנזיט (TT)</dt><dd>" + (offer.tt != null ? (offer.tt + " ימים") : "לא צוין") + "</dd></div>";
-    html += '<div><dt>חתך (Cut-off)</dt><dd>' + (offer.cutoff ? esc(fmtDate(offer.cutoff)) : "לא צוין") + "</dd></div>";
+    html += "<div><dt>" + esc(spotCutoffLabel(offer)) + "</dt><dd>" + (offer.cutoff ? esc(fmtDate(offer.cutoff)) : "לא צוין") + "</dd></div>";
     html += '<div class="full"><dt>הגבלות</dt><dd>' + restrictHtml(offer) + "</dd></div>";
     html += '<div class="full"><dt>תוספת OWS</dt><dd>' + owsHtml(offer) + "</dd></div>";
     html += '<div class="full"><dt>דמי ביטול</dt><dd>' + cancelHtml(offer) + "</dd></div>";
@@ -3575,7 +3588,7 @@
     lines.push("יחידות: " + availPlain(sailing.availability));
     const validity = spotValidityNote(offer);
     if (validity) lines.push(validity);
-    if (offer.cutoff) lines.push("חתך: " + fmtDate(offer.cutoff));
+    if (offer.cutoff) lines.push(spotCutoffLabel(offer) + ": " + fmtDate(offer.cutoff));
     if (offer.ft != null) lines.push("ימים חופשיים (FT): " + offer.ft);
     if (offer.tt != null) lines.push("טרנזיט (TT): " + offer.tt + " ימים");
     (offer.notesHe || []).forEach(function (n) { lines.push(n); });
@@ -4083,7 +4096,7 @@
     }
     return new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=unitex-hpl-20261201";
+      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=utrust-spots-20261201";
       s.async = true;
       s.onload = function () {
         const pack = window.AGENT_PACK && window.AGENT_PACK[meta.id];
@@ -4855,7 +4868,7 @@
       if (units) meta.push("יחידות: " + units);
       const validity = spotValidityNote(offer);
       if (validity) meta.push(validity);
-      if (offer.cutoff) meta.push("חתך " + fmtDate(offer.cutoff));
+      if (offer.cutoff) meta.push(spotCutoffShort(offer) + " " + fmtDate(offer.cutoff));
       meta.push("מסוכן: " + agentShown);
       const usdHtml = (usd != null && isFinite(usd)) ? moneyHtml(usd, sailing.ccy || "USD") : "—";
       return '<div class="compare-item' + (open ? " is-open" : "") + '" id="compare-item-' + esc(c.id) + '">' +
