@@ -1224,10 +1224,10 @@
     <footer class="note">כלי פנימי להצעת מחיר ממחירון. התעריפים כפופים לתוקף, למקום פנוי ולתנאי החברה.</footer>
   </div>
   <noscript><p class="wrap">יש להפעיל JavaScript כדי להשתמש במחשבון.</p></noscript>
-  <script src="data/index.js?v=zim-wr-cnd-var-20261201"></script>
-  <script src="data/notices.js?v=zim-wr-cnd-var-20261201"></script>
-  <script src="data/spots.js?v=zim-wr-cnd-var-20261201"></script>
-  <script src="data/schedules.js?v=zim-wr-cnd-var-20261201"></script>
+  <script src="data/index.js?v=unitex-spaces-20261201"></script>
+  <script src="data/notices.js?v=unitex-spaces-20261201"></script>
+  <script src="data/spots.js?v=unitex-spaces-20261201"></script>
+  <script src="data/schedules.js?v=unitex-spaces-20261201"></script>
   <script>
 (function () {
   const DATA = window.QUOTE_INDEX;
@@ -2334,7 +2334,7 @@
     }
     return new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=zim-wr-cnd-var-20261201";
+      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=unitex-spaces-20261201";
       s.async = true;
       s.onload = function () {
         const pack = window.QUOTE_PACK && window.QUOTE_PACK[meta.id];
@@ -3552,7 +3552,7 @@
     if (expired) html += '<span class="spot-expired-tag">פג תוקף</span>';
     html += "</div>";
     html += "<h2>" + esc(offer.carrierName) + "</h2>";
-    html += '<p class="spot-lane">' + esc(offer.originHe) + " (" + esc(offer.originEn) + ") ← " + esc(destsHe(offer)) + "</p>";
+    html += '<p class="spot-lane">' + esc((offer.originHe && offer.originEn) ? (offer.originHe + " (" + offer.originEn + ")") : (offer.originHe || offer.originEn || offer.originKey || "")) + " ← " + esc(destsHe(offer)) + "</p>";
     html += sailingHtml(sailing, shipIso, offer);
     html += '<dl class="spot-facts">';
     html += "<div><dt>ימים חופשיים (FT)</dt><dd>" + (offer.ft != null ? offer.ft : "לא צוין") + "</dd></div>";
@@ -3579,12 +3579,16 @@
     const lines = [];
     lines.push("ספוט · " + offer.carrierName);
     lines.push("מסוכן: " + (String(offer.agentName || "").trim() || "לא צוין"));
-    const originLab = (origin && (origin.originHe || origin.name)) || offer.originHe;
+    const originLab = (origin && (origin.originHe || origin.name)) || offer.originHe || offer.originEn || offer.originKey;
     const destLab = DEST_HE[destKeyOf(dest)] || dest;
     lines.push("מסלול: " + originLab + " → " + destLab + " · " + typLabel(sailing.typ));
     lines.push("OF: " + money(sailing.of, sailing.ccy || "USD") + " / " + typLabel(sailing.typ) + " — הובלה ימית בלבד (לא All-in)");
     if (sailing.etd) lines.push("ETD: " + fmtDate(sailing.etd));
     if (sailing.etdDelayed) lines.push("הפלגה בדחייה: " + fmtDate(sailing.etdDelayed));
+    if (sailing.vessel) lines.push("אונייה (M/V): " + sailing.vessel);
+    if (sailing.so) lines.push("S/O #: " + sailing.so);
+    if (sailing.cls) lines.push("CLS: " + fmtDate(sailing.cls));
+    if (sailing.eta) lines.push("ETA (subject to actual routing): " + fmtDate(sailing.eta));
     lines.push("יחידות: " + availPlain(sailing.availability));
     const validity = spotValidityNote(offer);
     if (validity) lines.push(validity);
@@ -3680,6 +3684,14 @@
     if (s.etdDelayed) html += '<span class="delayed">' + esc(fmtDate(s.etdDelayed)) + "</span>";
     else html += "ללא דחייה";
     html += "</div></div>";
+    if (s.vessel || s.so || s.cls || s.eta) {
+      html += '<div class="spot-sailing-extra">';
+      if (s.vessel) html += '<div><span class="lbl">אונייה (M/V)</span>' + esc(s.vessel) + "</div>";
+      if (s.so) html += '<div><span class="lbl">S/O #</span>' + esc(s.so) + "</div>";
+      if (s.cls) html += '<div><span class="lbl">CLS</span>' + esc(fmtDate(s.cls)) + "</div>";
+      if (s.eta) html += '<div><span class="lbl">ETA (subject to actual routing)</span>' + esc(fmtDate(s.eta)) + "</div>";
+      html += "</div>";
+    }
     html += '<div class="spot-avail"><strong>זמינות: </strong>' + availHtml(s.availability) + "</div>";
     html += "</div>";
     return html;
@@ -3692,7 +3704,7 @@
     if (expired) html += '<span class="spot-expired-tag">פג תוקף</span>';
     html += "</div>";
     html += "<h2>" + esc(offer.carrierName) + "</h2>";
-    html += '<p class="spot-lane">' + esc(offer.originHe) + " (" + esc(offer.originEn) + ") ← " + esc(destsHe(offer)) + "</p>";
+    html += '<p class="spot-lane">' + esc((offer.originHe && offer.originEn) ? (offer.originHe + " (" + offer.originEn + ")") : (offer.originHe || offer.originEn || offer.originKey || "")) + " ← " + esc(destsHe(offer)) + "</p>";
     const sailings = (offer.sailings || []).filter(function (s) {
       if (state.spotShowExpired) return true;
       if (offer.cutoff && today && today > offer.cutoff) return true;
@@ -3748,7 +3760,7 @@
     html += '<div><label class="fld" for="spot-origin">נמל מוצא</label><select id="spot-origin">';
     html += '<option value="">כל המוצאים</option>';
     origins.forEach(function (o) {
-      html += '<option value="' + esc(o.key) + '"' + (state.spotOrigin === o.key ? " selected" : "") + ">" + esc(o.he + " (" + o.en + ")") + "</option>";
+      html += '<option value="' + esc(o.key) + '"' + (state.spotOrigin === o.key ? " selected" : "") + ">" + esc(o.he && o.en ? (o.he + " (" + o.en + ")") : (o.he || o.en || o.key)) + "</option>";
     });
     html += "</select></div>";
     html += '<div><label class="fld" for="spot-carrier">חברת ספנות</label><select id="spot-carrier">';
@@ -4096,7 +4108,7 @@
     }
     return new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=zim-wr-cnd-var-20261201";
+      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=unitex-spaces-20261201";
       s.async = true;
       s.onload = function () {
         const pack = window.AGENT_PACK && window.AGENT_PACK[meta.id];

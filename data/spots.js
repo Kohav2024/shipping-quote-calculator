@@ -693,4 +693,221 @@ window.AGENT_SPOTS = [
       }
     ]
   }
+  ,
+  {
+    id: "unitex-phoenix-shekou-ashdod-2026-12-01",
+    carrierId: "phoenix",
+    carrierName: "PHOENIX",
+    originKey: "SHEKOU",
+    originHe: "",
+    originEn: "Shekou",
+    dests: ["ASHDOD"],
+    destOnly: true,
+    source: "מסוכן",
+    agentName: "UNITEX",
+    received: "2026-12-01",
+    issuedApprox: true,
+    ft: null,
+    tt: null,
+    cutoff: "2026-12-04",
+    cutoffKind: "si",
+    cutoffLabelHe: "חתך SI (SI cut off)",
+    noMsdsBattery: false,
+    weightLimit: null,
+    ows: null,
+    cancelFee: null,
+    notesHe: [
+      "יעד אשדוד בלבד. מוביל: PHOENIX (השם כפי שנכתב, בלי לשייך לקו). אונייה: MSC STELLA M X/ QX647W. S/O #: TBA. CLS 04.12.2026, ETD 06.12.2026, חתך SI (SI cut off): 04.12.2026. ETA (subject to actual routing): 27.12.2026. ההפלגה מוצגת כשתאריך ה-BL הוא עד החתך (כולל) ועד ה-ETD (כולל). CLS מוצג ואינו משמש ככלל הסתרה.",
+      "זמינות: 1*40HQ+2*20GP. O/F 20GP 4500$ / 40HQ 5740$ (עמודת 20/40).",
+      "לא צוינו ימים חופשיים (FT) ולא צוין זמן טרנזיט (TT).",
+      "עמודת המחיר היא O/F cost בלבד, בלי including OWS; לא נוסף OWS.",
+      "הסכום המוצג הוא הובלה ימית (OF) בלבד. לא צוינה עמלת סוכן, ולא נוספה.",
+      "המקום מוגבל, כל הקודם זוכה (space is limit, first come first served).",
+      "לא צוין תאריך מייל; התקבל 01.12.2026 (תאריך הנפקה בקירוב)."
+    ],
+    original: "Good day!\n\nI have some on hand space on below sailing, do you have any pending shpt to utilize it ?\nSpace is limit,first come first served , kindly check and advice as earlier if you cfin to move. Tks.\n\nCarrier | S/O # | M/V | Shekou | Ashdod | O/F cost | On hand space\n |  | CLS | ETD | SI | ETA(subject to actual routing) | 20/40 |\nPHOENIX | TBA | MSC STELLA M X/ QX647W | 4-Dec | 6-Dec | 4-Dec | 27-Dec | USD4500/5740 | 1*40HQ+2*20GP\n\nCarrier | S/O # | M/V | Yantian | Ashdod | O/F cost(including OWS) | On hand space\n |  | CLS | ETD | SI | ETA(subject to actual routing) | 20GP SOC | Subject to cancel fee $300/box to any cancellation\n |  |  |  |  |  | Valid for weight:21-23tons/20GP |\nHPL SOC | TBA | EVELYN MAERSK 649W | 6-Dec | 9-Dec | 5-Dec | 4-Jan | USD 4700 | 4*20GP\nHPL SOC | TBA | EUGEN MAERSK 650W | 12-Dec | 15-Dec | 11-Dec | 11-Jan | USD 4800 | 5*20GP\n\nCarrier | S/O # | M/V | Yantian | Ashdod | O/F cost | On hand space\n |  | CLS | ETD | SI | ETA(subject to actual routing) | Valid for weight: 11-23tons/40HQ | Subject to cancel fee $300/box to any cancellation\nHPL | TBA | EUGEN MAERSK 650W | 12-Dec | 15-Dec | 11-Dec | 4-Jan | USD 5800 | 1*40HQ",
+    sailings: [
+      {
+        of: 4500,
+        ccy: "USD",
+        typ: "20GP",
+        etd: "2026-12-06",
+        etdDelayed: null,
+        vessel: "MSC STELLA M X/ QX647W",
+        so: "TBA",
+        cls: "2026-12-04",
+        eta: "2026-12-27",
+        availability: [
+          { dest: "ASHDOD", typ: "20GP", qty: 2 }
+        ]
+      },
+      {
+        of: 5740,
+        ccy: "USD",
+        typ: "40HQ",
+        etd: "2026-12-06",
+        etdDelayed: null,
+        vessel: "MSC STELLA M X/ QX647W",
+        so: "TBA",
+        cls: "2026-12-04",
+        eta: "2026-12-27",
+        availability: [
+          { dest: "ASHDOD", typ: "40HQ", qty: 1 }
+        ]
+      }
+    ]
+  },
+  {
+    id: "unitex-hpl-soc-yantian-ashdod-20gp-evelyn-2026-12-01",
+    carrierId: "hpl",
+    carrierName: "HPL SOC",
+    originKey: "YANTIAN",
+    originHe: "יאנטיאן",
+    originEn: "Yantian",
+    dests: ["ASHDOD"],
+    destOnly: true,
+    source: "מסוכן",
+    agentName: "UNITEX",
+    received: "2026-12-01",
+    issuedApprox: true,
+    ft: null,
+    tt: null,
+    cutoff: "2026-12-05",
+    cutoffKind: "si",
+    cutoffLabelHe: "חתך SI (SI cut off)",
+    noMsdsBattery: false,
+    weightLimit: null,
+    ows: null,
+    owsNoteHe: "כולל OWS (including OWS). לא צוין סכום OWS נפרד, ולא נוסף.",
+    cancelFee: {"amount": 300, "ccy": "USD", "typ": "box"},
+    notesHe: [
+      "HPL SOC (20GP SOC) — כפי שנכתב. יעד אשדוד בלבד. אונייה: EVELYN MAERSK 649W. S/O #: TBA. CLS 06.12.2026, ETD 09.12.2026, חתך SI (SI cut off): 05.12.2026. ETA (subject to actual routing): 04.01.2027. ההפלגה מוצגת כשתאריך ה-BL הוא עד החתך (כולל) ועד ה-ETD (כולל). CLS מוצג ואינו משמש ככלל הסתרה.",
+      "זמינות: 4*20GP. O/F 4700$. Valid for weight: 21-23tons/20GP.",
+      "לא צוינו ימים חופשיים (FT) ולא צוין זמן טרנזיט (TT).",
+      "עמודת המחיר: O/F cost (including OWS). לא נוסף סכום OWS נפרד.",
+      "דמי ביטול: USD300/box to any cancellation (לא נוספו לסה״כ).",
+      "הסכום המוצג הוא הובלה ימית (OF) בלבד. לא צוינה עמלת סוכן, ולא נוספה.",
+      "המקום מוגבל, כל הקודם זוכה (space is limit, first come first served).",
+      "לא צוין תאריך מייל; התקבל 01.12.2026 (תאריך הנפקה בקירוב)."
+    ],
+    original: "Good day!\n\nI have some on hand space on below sailing, do you have any pending shpt to utilize it ?\nSpace is limit,first come first served , kindly check and advice as earlier if you cfin to move. Tks.\n\nCarrier | S/O # | M/V | Shekou | Ashdod | O/F cost | On hand space\n |  | CLS | ETD | SI | ETA(subject to actual routing) | 20/40 |\nPHOENIX | TBA | MSC STELLA M X/ QX647W | 4-Dec | 6-Dec | 4-Dec | 27-Dec | USD4500/5740 | 1*40HQ+2*20GP\n\nCarrier | S/O # | M/V | Yantian | Ashdod | O/F cost(including OWS) | On hand space\n |  | CLS | ETD | SI | ETA(subject to actual routing) | 20GP SOC | Subject to cancel fee $300/box to any cancellation\n |  |  |  |  |  | Valid for weight:21-23tons/20GP |\nHPL SOC | TBA | EVELYN MAERSK 649W | 6-Dec | 9-Dec | 5-Dec | 4-Jan | USD 4700 | 4*20GP\nHPL SOC | TBA | EUGEN MAERSK 650W | 12-Dec | 15-Dec | 11-Dec | 11-Jan | USD 4800 | 5*20GP\n\nCarrier | S/O # | M/V | Yantian | Ashdod | O/F cost | On hand space\n |  | CLS | ETD | SI | ETA(subject to actual routing) | Valid for weight: 11-23tons/40HQ | Subject to cancel fee $300/box to any cancellation\nHPL | TBA | EUGEN MAERSK 650W | 12-Dec | 15-Dec | 11-Dec | 4-Jan | USD 5800 | 1*40HQ",
+    sailings: [
+      {
+        of: 4700,
+        ccy: "USD",
+        typ: "20GP",
+        etd: "2026-12-09",
+        etdDelayed: null,
+        vessel: "EVELYN MAERSK 649W",
+        so: "TBA",
+        cls: "2026-12-06",
+        eta: "2027-01-04",
+        availability: [
+          { dest: "ASHDOD", typ: "20GP", qty: 4 }
+        ]
+      }
+    ]
+  },
+  {
+    id: "unitex-hpl-soc-yantian-ashdod-20gp-eugen-2026-12-01",
+    carrierId: "hpl",
+    carrierName: "HPL SOC",
+    originKey: "YANTIAN",
+    originHe: "יאנטיאן",
+    originEn: "Yantian",
+    dests: ["ASHDOD"],
+    destOnly: true,
+    source: "מסוכן",
+    agentName: "UNITEX",
+    received: "2026-12-01",
+    issuedApprox: true,
+    ft: null,
+    tt: null,
+    cutoff: "2026-12-11",
+    cutoffKind: "si",
+    cutoffLabelHe: "חתך SI (SI cut off)",
+    noMsdsBattery: false,
+    weightLimit: null,
+    ows: null,
+    owsNoteHe: "כולל OWS (including OWS). לא צוין סכום OWS נפרד, ולא נוסף.",
+    cancelFee: {"amount": 300, "ccy": "USD", "typ": "box"},
+    notesHe: [
+      "HPL SOC (20GP SOC) — כפי שנכתב. יעד אשדוד בלבד. אונייה: EUGEN MAERSK 650W. S/O #: TBA. CLS 12.12.2026, ETD 15.12.2026, חתך SI (SI cut off): 11.12.2026. ETA (subject to actual routing): 11.01.2027. ההפלגה מוצגת כשתאריך ה-BL הוא עד החתך (כולל) ועד ה-ETD (כולל). CLS מוצג ואינו משמש ככלל הסתרה.",
+      "זמינות: 5*20GP. O/F 4800$. Valid for weight: 21-23tons/20GP.",
+      "לא צוינו ימים חופשיים (FT) ולא צוין זמן טרנזיט (TT).",
+      "עמודת המחיר: O/F cost (including OWS). לא נוסף סכום OWS נפרד.",
+      "דמי ביטול: USD300/box to any cancellation (לא נוספו לסה״כ).",
+      "הסכום המוצג הוא הובלה ימית (OF) בלבד. לא צוינה עמלת סוכן, ולא נוספה.",
+      "המקום מוגבל, כל הקודם זוכה (space is limit, first come first served).",
+      "לא צוין תאריך מייל; התקבל 01.12.2026 (תאריך הנפקה בקירוב)."
+    ],
+    original: "Good day!\n\nI have some on hand space on below sailing, do you have any pending shpt to utilize it ?\nSpace is limit,first come first served , kindly check and advice as earlier if you cfin to move. Tks.\n\nCarrier | S/O # | M/V | Shekou | Ashdod | O/F cost | On hand space\n |  | CLS | ETD | SI | ETA(subject to actual routing) | 20/40 |\nPHOENIX | TBA | MSC STELLA M X/ QX647W | 4-Dec | 6-Dec | 4-Dec | 27-Dec | USD4500/5740 | 1*40HQ+2*20GP\n\nCarrier | S/O # | M/V | Yantian | Ashdod | O/F cost(including OWS) | On hand space\n |  | CLS | ETD | SI | ETA(subject to actual routing) | 20GP SOC | Subject to cancel fee $300/box to any cancellation\n |  |  |  |  |  | Valid for weight:21-23tons/20GP |\nHPL SOC | TBA | EVELYN MAERSK 649W | 6-Dec | 9-Dec | 5-Dec | 4-Jan | USD 4700 | 4*20GP\nHPL SOC | TBA | EUGEN MAERSK 650W | 12-Dec | 15-Dec | 11-Dec | 11-Jan | USD 4800 | 5*20GP\n\nCarrier | S/O # | M/V | Yantian | Ashdod | O/F cost | On hand space\n |  | CLS | ETD | SI | ETA(subject to actual routing) | Valid for weight: 11-23tons/40HQ | Subject to cancel fee $300/box to any cancellation\nHPL | TBA | EUGEN MAERSK 650W | 12-Dec | 15-Dec | 11-Dec | 4-Jan | USD 5800 | 1*40HQ",
+    sailings: [
+      {
+        of: 4800,
+        ccy: "USD",
+        typ: "20GP",
+        etd: "2026-12-15",
+        etdDelayed: null,
+        vessel: "EUGEN MAERSK 650W",
+        so: "TBA",
+        cls: "2026-12-12",
+        eta: "2027-01-11",
+        availability: [
+          { dest: "ASHDOD", typ: "20GP", qty: 5 }
+        ]
+      }
+    ]
+  },
+  {
+    id: "unitex-hpl-yantian-ashdod-40hq-eugen-2026-12-01",
+    carrierId: "hpl",
+    carrierName: "HPL",
+    originKey: "YANTIAN",
+    originHe: "יאנטיאן",
+    originEn: "Yantian",
+    dests: ["ASHDOD"],
+    destOnly: true,
+    source: "מסוכן",
+    agentName: "UNITEX",
+    received: "2026-12-01",
+    issuedApprox: true,
+    ft: null,
+    tt: null,
+    cutoff: "2026-12-11",
+    cutoffKind: "si",
+    cutoffLabelHe: "חתך SI (SI cut off)",
+    noMsdsBattery: false,
+    weightLimit: null,
+    ows: null,
+    cancelFee: {"amount": 300, "ccy": "USD", "typ": "box"},
+    notesHe: [
+      "HPL (לא SOC) — 40HQ. יעד אשדוד בלבד. אונייה: EUGEN MAERSK 650W. S/O #: TBA. CLS 12.12.2026, ETD 15.12.2026, חתך SI (SI cut off): 11.12.2026. ETA (subject to actual routing): 04.01.2027. ההפלגה מוצגת כשתאריך ה-BL הוא עד החתך (כולל) ועד ה-ETD (כולל). CLS מוצג ואינו משמש ככלל הסתרה.",
+      "זמינות: 1*40HQ. O/F 5800$. Valid for weight: 11-23tons/40HQ.",
+      "לא צוינו ימים חופשיים (FT) ולא צוין זמן טרנזיט (TT).",
+      "עמודת המחיר היא O/F cost בלבד, בלי including OWS; לא נוסף OWS.",
+      "דמי ביטול: USD300/box to any cancellation (לא נוספו לסה״כ).",
+      "הסכום המוצג הוא הובלה ימית (OF) בלבד. לא צוינה עמלת סוכן, ולא נוספה.",
+      "המקום מוגבל, כל הקודם זוכה (space is limit, first come first served).",
+      "לא צוין תאריך מייל; התקבל 01.12.2026 (תאריך הנפקה בקירוב)."
+    ],
+    original: "Good day!\n\nI have some on hand space on below sailing, do you have any pending shpt to utilize it ?\nSpace is limit,first come first served , kindly check and advice as earlier if you cfin to move. Tks.\n\nCarrier | S/O # | M/V | Shekou | Ashdod | O/F cost | On hand space\n |  | CLS | ETD | SI | ETA(subject to actual routing) | 20/40 |\nPHOENIX | TBA | MSC STELLA M X/ QX647W | 4-Dec | 6-Dec | 4-Dec | 27-Dec | USD4500/5740 | 1*40HQ+2*20GP\n\nCarrier | S/O # | M/V | Yantian | Ashdod | O/F cost(including OWS) | On hand space\n |  | CLS | ETD | SI | ETA(subject to actual routing) | 20GP SOC | Subject to cancel fee $300/box to any cancellation\n |  |  |  |  |  | Valid for weight:21-23tons/20GP |\nHPL SOC | TBA | EVELYN MAERSK 649W | 6-Dec | 9-Dec | 5-Dec | 4-Jan | USD 4700 | 4*20GP\nHPL SOC | TBA | EUGEN MAERSK 650W | 12-Dec | 15-Dec | 11-Dec | 11-Jan | USD 4800 | 5*20GP\n\nCarrier | S/O # | M/V | Yantian | Ashdod | O/F cost | On hand space\n |  | CLS | ETD | SI | ETA(subject to actual routing) | Valid for weight: 11-23tons/40HQ | Subject to cancel fee $300/box to any cancellation\nHPL | TBA | EUGEN MAERSK 650W | 12-Dec | 15-Dec | 11-Dec | 4-Jan | USD 5800 | 1*40HQ",
+    sailings: [
+      {
+        of: 5800,
+        ccy: "USD",
+        typ: "40HQ",
+        etd: "2026-12-15",
+        etdDelayed: null,
+        vessel: "EUGEN MAERSK 650W",
+        so: "TBA",
+        cls: "2026-12-12",
+        eta: "2027-01-04",
+        availability: [
+          { dest: "ASHDOD", typ: "40HQ", qty: 1 }
+        ]
+      }
+    ]
+  }
+
 ];
