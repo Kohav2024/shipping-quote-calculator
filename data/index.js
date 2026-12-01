@@ -2709,6 +2709,15 @@ window.QUOTE_INDEX.agentVersions = [
     added: "2026-11-26"
   },
   {
+    id: "unitex-2026-12-01",
+    agentId: "unitex",
+    file: "data/agents/unitex/2026-12-01.js",
+    received: "2026-12-01",
+    issued: "2026-12-01",
+    issuedApprox: true,
+    added: "2026-12-01"
+  },
+  {
     id: "toptrans-2026-11-26",
     agentId: "toptrans",
     file: "data/agents/toptrans/2026-11-26.js",
