@@ -547,6 +547,14 @@
     }
     .spot-etd-row .lbl { display: block; color: var(--muted); font-size: 0.75rem; }
     .spot-etd-row .delayed { font-weight: 800; color: var(--accent); }
+    .spot-sailing-extra {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+    .spot-sailing-extra .lbl { display: block; color: var(--muted); font-size: 0.75rem; }
     .spot-avail { margin: 6px 0 0; font-size: 0.84rem; }
     .spot-facts {
       margin: 8px 0 0;
@@ -1224,10 +1232,10 @@
     <footer class="note">כלי פנימי להצעת מחיר ממחירון. התעריפים כפופים לתוקף, למקום פנוי ולתנאי החברה.</footer>
   </div>
   <noscript><p class="wrap">יש להפעיל JavaScript כדי להשתמש במחשבון.</p></noscript>
-  <script src="data/index.js?v=unitex-spaces-20261201"></script>
-  <script src="data/notices.js?v=unitex-spaces-20261201"></script>
-  <script src="data/spots.js?v=unitex-spaces-20261201"></script>
-  <script src="data/schedules.js?v=unitex-spaces-20261201"></script>
+  <script src="data/index.js?v=unitex-spaces-notes-20261201"></script>
+  <script src="data/notices.js?v=unitex-spaces-notes-20261201"></script>
+  <script src="data/spots.js?v=unitex-spaces-notes-20261201"></script>
+  <script src="data/schedules.js?v=unitex-spaces-notes-20261201"></script>
   <script>
 (function () {
   const DATA = window.QUOTE_INDEX;
@@ -2334,7 +2342,7 @@
     }
     return new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=unitex-spaces-20261201";
+      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=unitex-spaces-notes-20261201";
       s.async = true;
       s.onload = function () {
         const pack = window.QUOTE_PACK && window.QUOTE_PACK[meta.id];
@@ -3686,10 +3694,10 @@
     html += "</div></div>";
     if (s.vessel || s.so || s.cls || s.eta) {
       html += '<div class="spot-sailing-extra">';
-      if (s.vessel) html += '<div><span class="lbl">אונייה (M/V)</span>' + esc(s.vessel) + "</div>";
-      if (s.so) html += '<div><span class="lbl">S/O #</span>' + esc(s.so) + "</div>";
-      if (s.cls) html += '<div><span class="lbl">CLS</span>' + esc(fmtDate(s.cls)) + "</div>";
-      if (s.eta) html += '<div><span class="lbl">ETA (subject to actual routing)</span>' + esc(fmtDate(s.eta)) + "</div>";
+      if (s.vessel) html += '<div><span class="lbl">אונייה (M/V)</span> ' + esc(s.vessel) + "</div>";
+      if (s.so) html += '<div><span class="lbl">S/O #</span> ' + esc(s.so) + "</div>";
+      if (s.cls) html += '<div><span class="lbl">CLS</span> ' + esc(fmtDate(s.cls)) + "</div>";
+      if (s.eta) html += '<div><span class="lbl">ETA (subject to actual routing)</span> ' + esc(fmtDate(s.eta)) + "</div>";
       html += "</div>";
     }
     html += '<div class="spot-avail"><strong>זמינות: </strong>' + availHtml(s.availability) + "</div>";
@@ -4108,7 +4116,7 @@
     }
     return new Promise(function (resolve, reject) {
       const s = document.createElement("script");
-      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=unitex-spaces-20261201";
+      s.src = meta.file + (meta.file.indexOf("?") >= 0 ? "&" : "?") + "v=unitex-spaces-notes-20261201";
       s.async = true;
       s.onload = function () {
         const pack = window.AGENT_PACK && window.AGENT_PACK[meta.id];
